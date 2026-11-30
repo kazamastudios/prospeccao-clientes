@@ -4,6 +4,7 @@ Uso: python3 gerar_premium.py places.json saida/ [digitos8,digitos8,...]
 import json, re, sys, os, html, urllib.parse, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import horario as HZ
+import agenda as AG
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE_CSS = open(os.path.join(AQUI, "base.css"), encoding="utf-8").read()
@@ -763,6 +764,8 @@ def gerar(p, pasta):
         shutil.copy(os.path.join(IMGROOT, "logo", CD["ig"] + ".jpg"), os.path.join(out, "img", "logo.jpg"))
     os.makedirs(os.path.join(out, "links"), exist_ok=True)
     open(os.path.join(out, "links", "index.html"), "w", encoding="utf-8").write(links)
+    if nk in AG.NICHOS_AGENDA and (CD or {}).get("agenda", True):
+        AG.montar(out)
     return out, nome, nk, H
 
 if __name__ == "__main__":
