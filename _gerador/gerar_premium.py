@@ -510,7 +510,7 @@ def gerar(p, pasta):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
 <script type="application/ld+json">{schema}</script>
-<style>{css}{mega_css}{MAPA_CSS}</style>
+<style>{css}{mega_css}{MAPA_CSS}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
 </head>
 <body>
 <div class="pre" aria-hidden="true"><span>{E((ca + ' ' + cb).strip())}</span></div>
@@ -604,7 +604,7 @@ def gerar(p, pasta):
 </section>
 
 <footer>
-  <span>© {E(nome)} · Fortaleza – CE</span>
+  <span>© {E(nome)} · Fortaleza – CE · <a class="kz" href="https://kazamastudios.com.br/" target="_blank" rel="noopener">feito por Kazama Studios</a></span>
   <nav><a href="links/">Todos os links</a><a href="#servicos">{'Cardápio' if nk in ('burger','acai') else 'Serviços'}</a><a href="#horario">Horário</a></nav>
 </footer>
 
@@ -690,7 +690,7 @@ def gerar(p, pasta):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
-<style>{lcss}</style>
+<style>{lcss}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
 </head>
 <body>
 <div class="ribbon">Modelo de demonstração · Kazama Digital</div>
@@ -704,7 +704,7 @@ def gerar(p, pasta):
   </div>
   <ul id="list"></ul>
   <div class="social" id="social"></div>
-  <footer>{E(nome)}<br>{E(rua)}{(' · ' + E(extra)) if extra else ''}<br><a href="../">Ver site completo</a></footer>
+  <footer>{E(nome)}<br>{E(rua)}{(' · ' + E(extra)) if extra else ''}<br><a href="../">Ver site completo</a><br><a class="kz" style="text-decoration:none" href="https://kazamastudios.com.br/" target="_blank" rel="noopener">feito por Kazama Studios</a></footer>
 </main>
 <script>
 {STATUS_JS}
