@@ -1,16 +1,18 @@
 Demos premium Kazama Digital - Fortaleza (v3: logos, fotos e cardápio)
-12 negócios sem site próprio. Cada pasta: index.html (site) + links/index.html (página de links, abre em /links) + img/.
-Os links internos usam caminhos a partir da raiz (/links, /img/...): abra pelo endereço publicado, não clicando no arquivo.
+12 negócios sem site próprio. Cada pasta: index.html (site) + links/index.html (página de links) + img/.
 
-Imagens: logo e fotos do Instagram do próprio negócio, fotos do Google Maps e, onde faltou, banco de imagens (Unsplash, uso livre).
-A capa usa a foto do Google em alta resolução quando há internet; se não carregar, usa a cópia local (img/hero.jpg).
-Express Combos: itens e preços reais do cardápio online. Prime Burger: combo e preço de post do Instagram.
-
-Publicado na Netlify (conta Kazama Studio, plano grátis), um site por negócio: <pasta>.netlify.app.
+PUBLICAÇÃO: um site só, com todas as demos (Cloudflare Pages, plano grátis, projeto kazama-sites)
+  https://kazama-sites.pages.dev/<pasta>/        -> site do negócio
+  https://kazama-sites.pages.dev/<pasta>/links/  -> página de links (bio do Instagram)
+A raiz mostra só uma página neutra da Kazama (não lista os clientes) e as demos não entram no Google.
 Links de cada demo: coluna L da planilha de prospecção.
-ATENÇÃO: a conta cria sites protegidos por login. Depois de criar um site novo, desligue a proteção
-(Project configuration > Access & security > Visitor access) ou peça pro Claude fazer.
-Várias lojas: preencha "unidades" no cards.json e rode o gerador; o mapa aparece na seção Visite.
+
+Para publicar de novo depois de mudar algo:
+  1. python _gerador/montar_site.py      (junta tudo em dist/)
+  2. npx wrangler pages deploy dist --project-name kazama-sites --branch main
+Várias lojas: preencha "unidades" no cards.json e rode o gerador; aparecem na seção Unidades com o mapa.
+Cliente sem interesse: apague a pasta dele, rode os passos 1 e 2.
+
 Ao fechar com o cliente: remova a faixa "Modelo de demonstração" (div class="ribbon"), peça logo em alta e fotos oficiais.
 
 ==============================================================

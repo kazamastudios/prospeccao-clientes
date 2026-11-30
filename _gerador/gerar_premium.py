@@ -1,4 +1,4 @@
-"""Gera o site premium (index.html) + página de links (links/index.html, aberta em /links) de cada negócio.
+"""Gera o site premium (index.html) + página de links (links/index.html, aberta em <slug>/links) de cada negócio.
 Uso: python3 gerar_premium.py places.json saida/ [digitos8,digitos8,...]
 """
 import json, re, sys, os, html, urllib.parse, unicodedata
@@ -518,7 +518,7 @@ def gerar(p, pasta):
 
 <nav class="top">
   <a class="brand" href="#">{brand}{E((ca + ' ' + cb).strip())}</a>
-  <div class="links"><a href="#servicos">{E(st_a + ' ' + st_b).capitalize() if nk in ('burger','acai') else 'Serviços'}</a><a href="#casa">A casa</a><a href="#visite">Visite</a><a href="/links">Links</a></div>
+  <div class="links"><a href="#servicos">{E(st_a + ' ' + st_b).capitalize() if nk in ('burger','acai') else 'Serviços'}</a><a href="#casa">A casa</a><a href="#visite">Visite</a><a href="links/">Links</a></div>
   <a class="pill" href="{E(wa)}" target="_blank" rel="noopener"><span class="dot"></span>{E(N['cta_short'])}</a>
 </nav>
 
@@ -605,7 +605,7 @@ def gerar(p, pasta):
 
 <footer>
   <span>© {E(nome)} · Fortaleza – CE</span>
-  <nav><a href="/links">Todos os links</a><a href="#servicos">{'Cardápio' if nk in ('burger','acai') else 'Serviços'}</a><a href="#horario">Horário</a></nav>
+  <nav><a href="links/">Todos os links</a><a href="#servicos">{'Cardápio' if nk in ('burger','acai') else 'Serviços'}</a><a href="#horario">Horário</a></nav>
 </footer>
 
 <div class="dock">
@@ -666,18 +666,18 @@ def gerar(p, pasta):
      "tel": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
      "web": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
     }
-    cfg = {"wa": dig, "waMsg": N["msg"].replace("pelo site", "pelo link da bio"), "instagram": ig_user, "maps": maps, "tel": "+" + dig, "site": "/"}
+    cfg = {"wa": dig, "waMsg": N["msg"].replace("pelo site", "pelo link da bio"), "instagram": ig_user, "maps": maps, "tel": "+" + dig, "site": "../"}
     links_list = [
       {"cls": "main", "ic": "wa", "t": N["links_cta"], "s": N["links_main_sub"], "h": "WA"},
-      {"ic": "list", "t": N["links_svc"][0], "s": N["links_svc"][1], "h": "/#servicos"},
+      {"ic": "list", "t": N["links_svc"][0], "s": N["links_svc"][1], "h": "../#servicos"},
       {"ic": "ig", "t": "Instagram", "s": "IG", "h": "IG"},
       {"ic": "pin", "t": "Como chegar", "s": f"{rua} · {bairro}", "h": "MAPS"},
       {"ic": "star", "t": "Avaliar no Google", "s": "Sua opinião ajuda muito a gente", "h": "MAPS"},
       {"ic": "tel", "t": "Ligar", "s": tel_fmt, "h": "TEL"},
-      {"ic": "web", "t": "Site completo", "s": f"Conheça a {(ca + ' ' + cb).strip()}", "h": "/"},
+      {"ic": "web", "t": "Site completo", "s": f"Conheça a {(ca + ' ' + cb).strip()}", "h": "../"},
     ]
     avatar_img = (f'<img src="{FOTOS[0]}=w300-h300-k-no" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.remove()">' if FOTOS else "")
-    if CD: avatar_img = '<img src="/img/logo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff">'
+    if CD: avatar_img = '<img src="../img/logo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff">'
     avatar = svg(N["brand_icon"], 5).replace('stroke-width="5"', f'stroke="{T["AC"]}" stroke-width="5"').replace("<svg ", '<svg style="width:46px;height:46px" ')
     links = f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -704,7 +704,7 @@ def gerar(p, pasta):
   </div>
   <ul id="list"></ul>
   <div class="social" id="social"></div>
-  <footer>{E(nome)}<br>{E(rua)}{(' · ' + E(extra)) if extra else ''}<br><a href="/">Ver site completo</a></footer>
+  <footer>{E(nome)}<br>{E(rua)}{(' · ' + E(extra)) if extra else ''}<br><a href="../">Ver site completo</a></footer>
 </main>
 <script>
 {STATUS_JS}
