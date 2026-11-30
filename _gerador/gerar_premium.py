@@ -456,33 +456,44 @@ def gerar(p, pasta):
     # mapa (Google Maps embutido, sem chave de API). Várias lojas: "unidades" no cards.json,
     # lista de {"nome": ..., "endereco": ..., "q": "texto de busca no Maps"}
     MAPA_CSS = (
-    ".mapa{margin-top:clamp(36px,6vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:stretch}"
-    ".mapa.solo{grid-template-columns:1fr}"
-    ".mapa .frame-map{position:relative;min-height:340px;border-radius:20px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(var(--fgr),.12)}"
-    ".mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.9)}"
-    ".unis{list-style:none;display:flex;flex-direction:column;gap:10px;max-height:460px;overflow:auto;padding-right:4px}"
-    ".unis h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}"
-    ".uni{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 16px;border-radius:14px;background:transparent;border:1px solid rgba(var(--fgr),.14);transition:border-color .3s,background .3s}"
+    ".mapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;align-items:stretch}"
+    ".mapa .frame-map{position:relative;min-height:clamp(440px,64vh,640px);border-radius:20px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(var(--fgr),.12)}"
+    ".mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}"
+    ".unis{list-style:none;display:flex;flex-direction:column;gap:10px;max-height:clamp(440px,64vh,640px);overflow:auto;padding-right:4px}"
+    ".uni{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:18px 20px;border-radius:16px;background:transparent;border:1px solid rgba(var(--fgr),.14);transition:border-color .3s,background .3s}"
     ".uni:hover{border-color:rgba(var(--fgr),.35)}"
     ".uni.on{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,transparent)}"
-    ".uni svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--brass)}"
-    ".uni b{display:block;font-size:15.5px}.uni small{display:block;font-size:13px;color:var(--bone-dim);margin-top:3px;line-height:1.4}"
-    ".uni a{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--brass);text-decoration:none}"
-    "@media(max-width:820px){.mapa{grid-template-columns:1fr}.mapa .frame-map{min-height:300px}.unis{max-height:none}}"
+    ".uni>svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--brass)}"
+    ".uni b{display:block;font-size:17px}.uni small{display:block;font-size:14px;color:var(--bone-dim);margin-top:4px;line-height:1.45}"
+    ".uni .acts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}"
+    ".uni .acts a{font-size:13.5px;font-weight:600;color:var(--brass);text-decoration:none}.uni .acts a:hover{text-decoration:underline}"
+    ".uni.solo{cursor:default;flex-direction:column;gap:10px;padding:26px 24px}"
+    ".uni.solo b{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.08}"
+    ".uni.solo .acts{margin-top:18px}"
+    ".uni.solo .acts a{display:inline-flex;padding:12px 20px;border-radius:999px;border:1px solid rgba(var(--fgr),.25);color:inherit}"
+    ".uni.solo .acts a:first-child{background:var(--brass);border-color:var(--brass);color:var(--onac)}"
+    ".uni.solo .acts a:hover{text-decoration:none}"
+    ".hcta .addr{margin-bottom:22px}"
+    "@media(max-width:820px){.mapa{grid-template-columns:1fr}.mapa .frame-map{min-height:360px}.unis{max-height:none;overflow:visible;padding-right:0}}"
     )
     def _emb(q): return "https://www.google.com/maps?q=" + urllib.parse.quote(q) + "&output=embed"
     def _src(q): return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q)
     PINI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
     unis = (CD or {}).get("unidades") or []
-    if len(unis) > 1:
-        lis = "".join(f'<li><button type="button" class="uni{' on' if i == 0 else ''}" data-q="{E(_emb(u['q']))}">{PINI}<span><b>{E(u['nome'])}</b><small>{E(u['endereco'])}</small>'
-                      f'<a href="{E(_src(u['q']))}" target="_blank" rel="noopener">Como chegar &#8599;</a></span></button></li>' for i, u in enumerate(unis))
-        mapa = (f'<div class="mapa rv" id="mapa"><ul class="unis"><li><h3>{len(unis)} unidades</h3></li>{lis}</ul>'
-                f'<div class="frame-map"><iframe id="mapframe" src="{E(_emb(unis[0]['q']))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa das unidades" allowfullscreen></iframe></div></div>'
-                '<script>document.querySelectorAll(".uni").forEach(function(b){b.addEventListener("click",function(e){if(e.target.closest("a"))return;document.querySelectorAll(".uni").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("mapframe").src=b.dataset.q;})});</script>')
-    else:
-        mapa = f'<div class="mapa solo rv" id="mapa"><div class="frame-map"><iframe src="{E(_emb(nome + ", " + addr_full))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa" allowfullscreen></iframe></div></div>'
     addr_line2 = f"<br><em>{E(extra)}</em>" if extra else ""
+    if len(unis) > 1:
+        uni_label, uni_t, uni_lead = "Unidades", ("Nossas", "unidades"), "Escolha a unidade mais perto de você para ver no mapa."
+        lis = "".join(f'<li><button type="button" class="uni{' on' if i == 0 else ''}" data-q="{E(_emb(u['q']))}">{PINI}<span><b>{E(u['nome'])}</b><small>{E(u['endereco'])}</small>'
+                      f'<span class="acts"><a href="{E(_src(u['q']))}" target="_blank" rel="noopener">Como chegar &#8599;</a></span></span></button></li>' for i, u in enumerate(unis))
+        q0 = unis[0]["q"]
+        uni_js = ('<script>document.querySelectorAll(".uni[data-q]").forEach(function(b){b.addEventListener("click",function(e){if(e.target.closest("a"))return;'
+                  'document.querySelectorAll(".uni").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("mapframe").src=b.dataset.q;})});</script>')
+    else:
+        uni_label, uni_t, uni_lead = "Onde estamos", ("Onde", "estamos"), "Toque em Como chegar e o Google Maps te leva até a gente."
+        rua_full = rua + (", " + extra if extra else "")
+        lis = (f'<li><div class="uni solo on"><b>{E(rua_full)}</b><small>{E(bairro)} · Fortaleza – CE{' · ' + cep if cep else ''}<br>WhatsApp {E(tel_fmt)}</small>'
+               f'<span class="acts"><a href="{E(maps)}" target="_blank" rel="noopener">Como chegar &#8599;</a><a href="tel:+{dig}">Ligar</a></span></div></li>')
+        q0, uni_js = nome + ", " + addr_full, ""
     desc = f"{nome}: {N['label'].lower()} em {bairro}, Fortaleza. Nota {nota} com {aval_s} avaliações no Google. {N['cta']} pelo WhatsApp."
 
     index = f"""<!DOCTYPE html>
@@ -563,21 +574,28 @@ def gerar(p, pasta):
 </section>
 
 <section id="visite">
-  <div class="label">05 <b>Visite</b></div>
+  <div class="svc-head">
+    <div><div class="label">05 <b>{uni_label}</b></div><h2 class="rv">{uni_t[0]} <em>{uni_t[1]}</em></h2></div>
+    <p class="rv">{uni_lead}</p>
+  </div>
+  <div class="mapa rv" id="mapa"><ul class="unis">{lis}</ul><div class="frame-map"><iframe id="mapframe" src="{E(_emb(q0))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de {E(nome)}" allowfullscreen></iframe></div></div>{uni_js}
+</section>
+
+<section id="horario">
+  <div class="label">06 <b>Horário</b></div>
   <div class="visit">
     <div>
       <div class="status" id="status"><i></i><span>Verificando horário…</span></div>
       <ul class="hours" id="hours">{rows}</ul>
     </div>
-    <div>
-      <p class="addr">{E(rua)}{addr_line2}<small>{E(bairro)} · Fortaleza – CE{' · ' + cep if cep else ''}<br>WhatsApp {E(tel_fmt)}</small></p>
+    <div class="hcta">
+      <p class="addr">Horário de <em>funcionamento</em><small>Fale com a gente pelo WhatsApp {E(tel_fmt)}</small></p>
       <div class="cta-row">
-        <a class="btn solid" href="{E(maps)}" target="_blank" rel="noopener">Como chegar</a>
+        <a class="btn solid" href="{E(wa)}" target="_blank" rel="noopener">{WA_SVG}{E(N['cta'])}</a>
         <a class="btn line" href="tel:+{dig}">Ligar</a>
       </div>
     </div>
   </div>
-  {mapa}
 </section>
 
 <section class="final">
@@ -587,7 +605,7 @@ def gerar(p, pasta):
 
 <footer>
   <span>© {E(nome)} · Fortaleza – CE</span>
-  <nav><a href="/links">Todos os links</a><a href="#servicos">{'Cardápio' if nk in ('burger','acai') else 'Serviços'}</a><a href="#visite">Horário</a></nav>
+  <nav><a href="/links">Todos os links</a><a href="#servicos">{'Cardápio' if nk in ('burger','acai') else 'Serviços'}</a><a href="#horario">Horário</a></nav>
 </footer>
 
 <div class="dock">
