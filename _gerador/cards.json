@@ -47,7 +47,11 @@
    "g:2",
    "g:4"
   ],
-  "hero": "g:0"
+  "hero": "g:0",
+  "svc_title": [
+   "Unhas e",
+   "sobrancelhas"
+  ]
  },
  "92388483": {
   "ig": "maanunailsstudio",
@@ -147,7 +151,11 @@
    "g:3",
    "g:5"
   ],
-  "hero": "g:0"
+  "hero": "g:0",
+  "svc_title": [
+   "Unhas e",
+   "cabelo"
+  ]
  },
  "82262795": {
   "ig": "camilarstudio",
@@ -197,7 +205,11 @@
    "g:3",
    "g:5"
   ],
-  "hero": "g:0"
+  "hero": "g:0",
+  "svc_title": [
+   "Unhas, cílios e",
+   "sobrancelhas"
+  ]
  },
  "92118873": {
   "ig": "samilagomes.nails",
@@ -862,6 +874,10 @@
     "",
     "g:2"
    ]
+  ],
+  "svc_title": [
+   "Beleza da cabeça",
+   "aos pés"
   ]
  }
 }

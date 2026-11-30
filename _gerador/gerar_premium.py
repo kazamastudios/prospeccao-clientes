@@ -64,7 +64,7 @@ NICHOS = {
    hero=("Corte clássico, mão firme", "e aquele acabamento que só barbeiro de verdade entrega."),
    manifesto="Aqui o tempo corre diferente. Toalha quente, navalha afiada, conversa boa e <em>nenhuma pressa</em> pra entregar o corte do jeito que você pediu.",
    marquee=["Corte", "degradê", "Barba", "navalha", "Sobrancelha", "pigmentação", "Hidratação", "tradição"],
-   svc_title=("O", "cardápio"), svc_lead="Toque no serviço e já chame a gente no WhatsApp com ele escolhido.",
+   svc_title=("Cortes e", "barba"), svc_lead="Toque no serviço e já chame a gente no WhatsApp com ele escolhido.",
    services=[("Corte masculino", "Máquina, tesoura ou degradê, do seu jeito."), ("Barba completa", "Toalha quente, navalha e finalização."),
              ("Corte + barba", "O combo pra sair renovado."), ("Sobrancelha", "Acabamento rápido e alinhado."),
              ("Pigmentação", "Disfarça falhas na barba e no cabelo."), ("Hidratação", "Cabelo e barba tratados de verdade.")],
@@ -82,7 +82,7 @@ NICHOS = {
    hero=("Unhas que chamam atenção", "feitas com calma, técnica e material de qualidade."),
    manifesto="Aqui cada detalhe importa. Cutícula caprichada, formato do jeito que você pediu e um tempinho só seu, <em>sem pressa</em> e com biossegurança.",
    marquee=["Alongamento", "gel", "Esmaltação", "nail art", "Manutenção", "francesinha", "Spa dos pés", "cuidado"],
-   svc_title=("Nossos", "serviços"), svc_lead="Toque no serviço e já chame no WhatsApp com ele escolhido.",
+   svc_title=("Unhas do", "seu jeito"), svc_lead="Toque no serviço e já chame no WhatsApp com ele escolhido.",
    services=[("Alongamento em gel", "Formato e tamanho do seu jeito."), ("Esmaltação em gel", "Brilho e duração por semanas."),
              ("Manutenção", "Seu alongamento sempre impecável."), ("Manicure e pedicure", "O clássico, muito bem-feito."),
              ("Nail art", "Decorações e francesinhas personalizadas."), ("Spa dos pés", "Hidratação e esfoliação.")],
@@ -100,7 +100,7 @@ NICHOS = {
    hero=("Cuidar de você", "com técnica, carinho e um plano pensado pra sua pele."),
    manifesto="Cada pele tem uma história. Por isso tudo começa com uma <em>avaliação de verdade</em>, pra indicar só o que faz sentido pra você.",
    marquee=["Limpeza de pele", "facial", "Drenagem", "bem-estar", "Sobrancelhas", "autoestima", "Massagem", "cuidado"],
-   svc_title=("Nossos", "cuidados"), svc_lead="Toque no procedimento e já chame no WhatsApp pra agendar sua avaliação.",
+   svc_title=("Cuidados", "pra sua pele"), svc_lead="Toque no procedimento e já chame no WhatsApp pra agendar sua avaliação.",
    services=[("Limpeza de pele", "Pele renovada e sem impurezas."), ("Tratamentos faciais", "Manchas, acne e rejuvenescimento."),
              ("Design de sobrancelhas", "Harmonia para o seu rosto."), ("Massagem modeladora", "Contorno e bem-estar."),
              ("Drenagem linfática", "Alívio e menos inchaço."), ("Avaliação personalizada", "Um plano pensado pra você.")],
@@ -172,7 +172,7 @@ NICHOS = {
    hero=("Mecânica de confiança", "diagnóstico honesto e orçamento antes de qualquer serviço."),
    manifesto="Carro é coisa séria. Aqui você recebe o <em>diagnóstico claro</em>, o orçamento antes de começar e o serviço bem-feito, sem enrolação.",
    marquee=["Revisão", "óleo", "Freios", "suspensão", "Injeção", "scanner", "Ar-condicionado", "confiança"],
-   svc_title=("Nossos", "serviços"), svc_lead="Toque no serviço e peça o orçamento no WhatsApp com ele escolhido.",
+   svc_title=("Seu carro", "em dia"), svc_lead="Toque no serviço e peça o orçamento no WhatsApp com ele escolhido.",
    services=[("Revisão completa", "Seu carro em dia e seguro."), ("Troca de óleo e filtros", "O óleo certo pro seu motor."),
              ("Freios", "Pastilhas, discos e fluido."), ("Suspensão", "Amortecedores, buchas e alinhamento."),
              ("Injeção eletrônica", "Diagnóstico com scanner."), ("Ar-condicionado", "Higienização e recarga.")],
@@ -190,7 +190,7 @@ NICHOS = {
    hero=("Banho, tosa e carinho", "pro seu melhor amigo voltar pra casa cheiroso e feliz."),
    manifesto="Seu pet é da família, e aqui ele é tratado assim. Profissionais cuidadosos, produtos certos e <em>muito carinho</em> em cada atendimento.",
    marquee=["Banho", "tosa", "Hidratação", "carinho", "Pacotes", "rações", "Petiscos", "família"],
-   svc_title=("Nossos", "serviços"), svc_lead="Toque no serviço e agende no WhatsApp com ele escolhido.",
+   svc_title=("Tudo pro", "seu pet"), svc_lead="Toque no serviço e agende no WhatsApp com ele escolhido.",
    services=[("Banho", "Produtos próprios para cada pelagem."), ("Tosa", "Higiênica, na máquina ou na tesoura."),
              ("Pacotes mensais", "Mais economia e seu pet sempre cheiroso."), ("Hidratação", "Pelagem macia e brilhante."),
              ("Corte de unhas", "Rápido e sem estresse."), ("Rações e acessórios", "Tudo pro seu pet em um só lugar.")],
@@ -479,7 +479,7 @@ def gerar(p, pasta):
         "telephone": p.get("phone_number", ""), "aggregateRating": {"@type": "AggregateRating", "ratingValue": f"{p.get('rating', 0):.1f}", "reviewCount": str(aval)}}, ensure_ascii=False)
     brand = svg(N["brand_icon"], 5).replace('stroke-width="5"', f'stroke="{T["AC"]}" stroke-width="6"')
     if CD and CD.get("logo"): brand = '<img src="img/logo.jpg" alt="" class="lg">'
-    h_a, h_b = N["hero"]; f_a, f_b = N["final"]; st_a, st_b = N["svc_title"]
+    h_a, h_b = N["hero"]; f_a, f_b = N["final"]; st_a, st_b = (CD or {}).get("svc_title") or N["svc_title"]
     # mapa (Google Maps embutido, sem chave de API). Várias lojas: "unidades" no cards.json,
     # lista de {"nome": ..., "endereco": ..., "q": "texto de busca no Maps"}
     MAPA_CSS = (
