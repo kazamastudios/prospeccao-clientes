@@ -240,6 +240,27 @@ NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
  "91995782": ("pet", "Patas e Manhas Pet Shop", "Patas", "e Manhas"),
 }
 
+# página de links: lista de unidades (quando há mais de uma)
+LINKS_UNIS_CSS = (".lkd>summary{list-style:none;cursor:pointer}.lkd>summary::-webkit-details-marker{display:none}"
+       ".lkd .go{display:inline-block;transition:transform .35s var(--ease)}.lkd[open] .go{transform:rotate(180deg);opacity:1}"
+       ".unis-l{display:flex;flex-direction:column;gap:8px;margin-top:8px}"
+       ".unis-l a{display:block;padding:12px 16px 12px 18px;border-radius:14px;background:rgba(var(--fgr),.03);border:1px solid rgba(var(--fgr),.1);transition:background .3s,border-color .3s}"
+       ".unis-l a:hover{background:rgba(var(--fgr),.08);border-color:rgba(var(--fgr),.25)}"
+       ".unis-l b{display:block;font-size:14.5px;font-weight:600}.unis-l small{display:block;font-size:12.5px;color:var(--dim);margin-top:2px;line-height:1.4}"
+       ".unis-l em{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:600;color:var(--brass)}")
+
+def links_unis_js(unis):
+    U = [{"n": u["nome"], "e": u["endereco"], "h": "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(u["q"])} for u in unis]
+    return ("<script>(function(){var U=" + json.dumps(U, ensure_ascii=False) + ";"
+            "var a=[].slice.call(document.querySelectorAll('#list a.lk')).filter(function(x){var b=x.querySelector('b');return b&&b.textContent==='Como chegar'})[0];"
+            "if(!a||U.length<2)return;"
+            "function esc(t){return String(t).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}"
+            "var ic=a.querySelector('.ic').outerHTML;"
+            "a.parentNode.innerHTML='<details class=\"lkd\"><summary class=\"lk\">'+ic+'<span class=\"tx\"><b>Nossas unidades</b><small>'+U.length+' unidades · toque para ver</small></span><span class=\"go\">&#9662;</span></summary>'"
+            "+'<div class=\"unis-l\">'+U.map(function(u){return '<a href=\"'+esc(u.h)+'\" target=\"_blank\" rel=\"noopener\"><b>'+esc(u.n)+'</b><small>'+esc(u.e)+'</small><em>Como chegar &#8599;</em></a>'}).join('')+'</div></details>';"
+            "})();</script>")
+
+
 DIAS_EN = {"Sunday": 0, "Monday": 1, "Tuesday": 2, "Wednesday": 3, "Thursday": 4, "Friday": 5, "Saturday": 6}
 DIAS_PT = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"]
 
@@ -690,7 +711,7 @@ def gerar(p, pasta):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
-<style>{lcss}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
+<style>{lcss}{LINKS_UNIS_CSS if len(unis) > 1 else ''}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
 </head>
 <body>
 <div class="ribbon">Modelo de demonstração · Kazama Studios</div>
@@ -732,6 +753,7 @@ def gerar(p, pasta):
   else st.style.display='none';
 }})();
 </script>
+{links_unis_js(unis) if len(unis) > 1 else ''}
 </body>
 </html>"""
     out = os.path.join(pasta, slug(nome))
