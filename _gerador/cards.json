@@ -1,0 +1,599 @@
+{
+ "98729111": {
+  "ig": "jackpinkdesigner",
+  "logo": true,
+  "cards": [
+   [
+    "Gel efeito cromado",
+    "Brilho perolado que encanta.",
+    "",
+    "ig:0"
+   ],
+   [
+    "Esmaltação em gel",
+    "Cor viva que dura semanas.",
+    "",
+    "ig:10"
+   ],
+   [
+    "Manutenção",
+    "Manutenção do gel + esmaltação nova.",
+    "",
+    "ig:6"
+   ],
+   [
+    "Nail art",
+    "Glitter e efeitos exclusivos.",
+    "",
+    "ig:2"
+   ],
+   [
+    "Design de sobrancelha",
+    "Personalizado, sem henna.",
+    "",
+    "ig:1"
+   ],
+   [
+    "Sobrancelha com henna",
+    "Preenchimento e definição natural.",
+    "",
+    "ig:8"
+   ]
+  ],
+  "gal": [
+   "ig:3",
+   "ig:11",
+   "g:1",
+   "g:2",
+   "g:4"
+  ],
+  "hero": "g:0"
+ },
+ "92388483": {
+  "ig": "maanunailsstudio",
+  "logo": false,
+  "cards": [
+   [
+    "Alongamento em gel",
+    "Unhas longas, resistentes e com formato perfeito.",
+    "",
+    "ig:3"
+   ],
+   [
+    "Banho de gel",
+    "Brilho metálico e mais resistência.",
+    "",
+    "ig:4"
+   ],
+   [
+    "Nail art",
+    "Unhas personalizadas, do delicado ao ousado.",
+    "",
+    "ig:5"
+   ],
+   [
+    "Francesinha colorida",
+    "O clássico com um toque criativo.",
+    "",
+    "ig:7"
+   ],
+   [
+    "Esmaltação em gel",
+    "Cores que duram sem descascar.",
+    "",
+    "ig:11"
+   ],
+   [
+    "Manutenção",
+    "Seu alongamento sempre bonito.",
+    "",
+    "ig:9"
+   ]
+  ],
+  "gal": [
+   "ig:6",
+   "ig:8",
+   "ig:10",
+   "g:1",
+   "g:3"
+  ],
+  "hero": "g:0"
+ },
+ "21894634": {
+  "ig": "studio_rainha2026",
+  "logo": true,
+  "cards": [
+   [
+    "Alongamento de unhas",
+    "Unhas longas e resistentes do seu jeito.",
+    "",
+    "ig:5"
+   ],
+   [
+    "Francesinha",
+    "Elegância clássica com acabamento impecável.",
+    "",
+    "ig:7"
+   ],
+   [
+    "Nail art",
+    "Decorações criativas para cada ocasião.",
+    "",
+    "ig:6"
+   ],
+   [
+    "Esmaltação em gel",
+    "Brilho e cor por muito mais tempo.",
+    "",
+    "ig:8"
+   ],
+   [
+    "Manutenção",
+    "Seu alongamento sempre em dia.",
+    "",
+    "ig:11"
+   ],
+   [
+    "Cabelo",
+    "Cuidados para o seu cabelo no mesmo lugar.",
+    "",
+    "stock:hair"
+   ]
+  ],
+  "gal": [
+   "ig:1",
+   "ig:10",
+   "g:1",
+   "g:3",
+   "g:5"
+  ],
+  "hero": "g:0"
+ },
+ "82262795": {
+  "ig": "camilarstudio",
+  "logo": false,
+  "cards": [
+   [
+    "Alongamento",
+    "Curvatura natural, nivelamento perfeito.",
+    "",
+    "ig:4"
+   ],
+   [
+    "Esmaltação em gel",
+    "Cor perfeita que dura semanas.",
+    "",
+    "ig:10"
+   ],
+   [
+    "Francesinha",
+    "Delicada e atemporal.",
+    "",
+    "ig:9"
+   ],
+   [
+    "Manutenção",
+    "Seu alongamento sempre impecável.",
+    "",
+    "ig:1"
+   ],
+   [
+    "Lash lifting",
+    "Cílios curvados e definidos, sem extensão.",
+    "",
+    "ig:8"
+   ],
+   [
+    "Sobrancelhas",
+    "Design que harmoniza o seu rosto.",
+    "",
+    "stock:brow"
+   ]
+  ],
+  "gal": [
+   "ig:11",
+   "ig:2",
+   "g:0",
+   "g:3",
+   "g:5"
+  ],
+  "hero": "g:0"
+ },
+ "92118873": {
+  "ig": "samilagomes.nails",
+  "logo": false,
+  "cards": [
+   [
+    "Alongamento em gel",
+    "Suas unhas lindas por mais tempo.",
+    "",
+    "ig:8"
+   ],
+   [
+    "Fibra de vidro",
+    "Alongamento leve, fino e resistente.",
+    "",
+    "ig:7"
+   ],
+   [
+    "Esmaltação em gel",
+    "Cores intensas com brilho duradouro.",
+    "",
+    "ig:11"
+   ],
+   [
+    "Manutenção",
+    "Cuidado contínuo para o seu alongamento.",
+    "",
+    "ig:6"
+   ],
+   [
+    "Nail art",
+    "Decorações feitas à mão.",
+    "",
+    "g:4"
+   ],
+   [
+    "Curso presencial",
+    "Aprenda alongamento com quem faz todo dia.",
+    "",
+    "ig:2"
+   ]
+  ],
+  "gal": [
+   "ig:1",
+   "g:0",
+   "g:1",
+   "g:3",
+   "g:2"
+  ],
+  "hero": "g:0"
+ },
+ "88889916": {
+  "ig": "hamburgueshbg",
+  "logo": true,
+  "cards": [
+   [
+    "Alento",
+    "Duplo smash, mussarela, picles, bacon caramelizado e geleia de pimenta.",
+    "",
+    "ig:1"
+   ],
+   [
+    "Burger da casa",
+    "Pão de fermentação lenta e blend suculento.",
+    "",
+    "g:0"
+   ],
+   [
+    "Smash duplo",
+    "Duas carnes prensadas na chapa e muito queijo.",
+    "",
+    "g:2"
+   ],
+   [
+    "Direto da chapa",
+    "Blend artesanal selado na hora.",
+    "",
+    "g:4"
+   ],
+   [
+    "Delivery",
+    "Seu burger quentinho onde você estiver.",
+    "",
+    "g:5"
+   ],
+   [
+    "Bebidas",
+    "Refrigerantes e sucos geladinhos.",
+    "",
+    "stock:soda"
+   ]
+  ],
+  "gal": [
+   "ig:0",
+   "g:3",
+   "g:1"
+  ],
+  "hero": "g:0"
+ },
+ "94514928": {
+  "ig": "_primeburgeroficial",
+  "logo": true,
+  "cards": [
+   [
+    "Combo Prime Onion",
+    "Blend 120g, onion rings, bacon crispy + batata + refri.",
+    "R$ 35,00",
+    "ig:6"
+   ],
+   [
+    "Cheddar Explosion",
+    "Smash coberto de cheddar e bacon.",
+    "",
+    "ig:1"
+   ],
+   [
+    "Smash com chips",
+    "Burger artesanal servido com batata chips.",
+    "",
+    "ig:5"
+   ],
+   [
+    "Burger de costela",
+    "Carne desfiada, barbecue e queijo derretido.",
+    "",
+    "ig:11"
+   ],
+   [
+    "Batata frita",
+    "Sequinha e crocante, com ou sem cheddar.",
+    "",
+    "stock:fries"
+   ],
+   [
+    "Drinks e bebidas",
+    "Para acompanhar o seu burger.",
+    "",
+    "g:5"
+   ]
+  ],
+  "gal": [
+   "g:1",
+   "g:2",
+   "g:3",
+   "g:4",
+   "ig:2"
+  ],
+  "hero": "g:2",
+  "note": "Preço do combo conforme post do Instagram. Demais valores pelo WhatsApp."
+ },
+ "89747192": {
+  "ig": "expresscombos",
+  "logo": true,
+  "cards": [
+   [
+    "Burger Cheese na Piscina",
+    "Brioche, carne artesanal, cheddar derretido e bacon em cubos.",
+    "R$ 29,90",
+    "menu:1"
+   ],
+   [
+    "Combo Smash Lover",
+    "2 burgers salad + 10 salgados crocantes + batata frita.",
+    "R$ 53,00",
+    "menu:2"
+   ],
+   [
+    "Combo Casadinho",
+    "2 burgers cheese com blend artesanal e cheddar.",
+    "R$ 49,00",
+    "menu:3"
+   ],
+   [
+    "02 Bauru's + Batata",
+    "Bauru's no pão árabe + porção de batata frita 150g.",
+    "R$ 39,90",
+    "menu:0"
+   ],
+   [
+    "Burger Rodeio",
+    "Blend 100g, cheddar, barbecue e onion rings.",
+    "R$ 25,00",
+    "g:0"
+   ],
+   [
+    "Batata P",
+    "150g de batata frita com molho.",
+    "R$ 9,90",
+    "stock:fries"
+   ]
+  ],
+  "gal": [
+   "ig:0",
+   "ig:1",
+   "ig:11",
+   "g:3",
+   "g:4"
+  ],
+  "hero": "g:0",
+  "note": "Itens e preços do cardápio online da Express Combos. Confirme pelo WhatsApp."
+ },
+ "98104478": {
+  "ig": "lacasade_acai",
+  "logo": true,
+  "cards": [
+   [
+    "Açaí no copo",
+    "300, 500 ou 700 ml, cremoso de verdade.",
+    "",
+    "g:2"
+   ],
+   [
+    "Monte o seu",
+    "Escolha seus complementos favoritos.",
+    "",
+    "ig:6"
+   ],
+   [
+    "Barca de açaí",
+    "Pra dividir com a galera.",
+    "",
+    "stock:acaibarca"
+   ],
+   [
+    "Cremes",
+    "Ninho, cupuaçu e outros sabores.",
+    "",
+    "stock:creme"
+   ],
+   [
+    "Frutas e complementos",
+    "Morango, banana, granola, paçoca e mais.",
+    "",
+    "stock:fruits"
+   ],
+   [
+    "Delivery",
+    "Entrega rápida das 12h30 às 23h30.",
+    "",
+    "g:0"
+   ]
+  ],
+  "gal": [
+   "ig:5",
+   "g:1",
+   "g:3",
+   "g:5"
+  ],
+  "hero": "g:0"
+ },
+ "87805785": {
+  "ig": "universodoacai",
+  "logo": true,
+  "cards": [
+   [
+    "Açaí no copo",
+    "O infinito do seu jeito, no tamanho que quiser.",
+    "",
+    "g:3"
+   ],
+   [
+    "Açaí Premium",
+    "O destaque da semana: nosso açaí premium.",
+    "",
+    "ig:11"
+   ],
+   [
+    "Quarta da Loucura",
+    "Promoção especial toda quarta-feira.",
+    "",
+    "ig:9"
+   ],
+   [
+    "Gelato Sensação",
+    "Novo sabor de gelato da casa.",
+    "",
+    "ig:1"
+   ],
+   [
+    "Taça Felicidade",
+    "Sobremesa com chocolate e amendoim.",
+    "",
+    "ig:4"
+   ],
+   [
+    "Monte o seu",
+    "Escolha os complementos que você quiser.",
+    "",
+    "g:1"
+   ]
+  ],
+  "gal": [
+   "g:0",
+   "g:2",
+   "g:4",
+   "g:5"
+  ],
+  "hero": "g:3"
+ },
+ "92565098": {
+  "ig": "oldcutbarbershop",
+  "logo": true,
+  "cards": [
+   [
+    "Corte masculino",
+    "Máquina, tesoura ou degradê, do seu jeito.",
+    "",
+    "ig:3"
+   ],
+   [
+    "Barba completa",
+    "Toalha quente, navalha e finalização.",
+    "",
+    "ig:2"
+   ],
+   [
+    "Corte + barba",
+    "O combo completo pra sair renovado.",
+    "",
+    "ig:10"
+   ],
+   [
+    "Sobrancelha",
+    "Acabamento rápido e alinhado.",
+    "",
+    "stock:browmen"
+   ],
+   [
+    "Pigmentação",
+    "Disfarça falhas na barba e no cabelo.",
+    "",
+    "stock:beard"
+   ],
+   [
+    "Hidratação",
+    "Cabelo e barba tratados de verdade.",
+    "",
+    "stock:hairmen"
+   ]
+  ],
+  "gal": [
+   "ig:0",
+   "g:0",
+   "g:2",
+   "g:3",
+   "g:5"
+  ],
+  "hero": "g:0"
+ },
+ "88682264": {
+  "ig": "altechcell",
+  "logo": true,
+  "cards": [
+   [
+    "Troca de tela",
+    "Xiaomi, Samsung, Apple, Motorola, Realme e Infinix.",
+    "",
+    "ig:5"
+   ],
+   [
+    "Vidro traseiro",
+    "Seu aparelho com cara de novo depois da queda.",
+    "",
+    "ig:4"
+   ],
+   [
+    "Reparo em placa",
+    "Diagnóstico de sinal, carga e curto.",
+    "",
+    "ig:3"
+   ],
+   [
+    "Micro solda",
+    "Reballing e troca de componentes.",
+    "",
+    "ig:6"
+   ],
+   [
+    "Aparelho molhado",
+    "Limpeza e recuperação de oxidação.",
+    "",
+    "ig:10"
+   ],
+   [
+    "Software e biometria",
+    "Atualização, calibração e configuração.",
+    "",
+    "ig:0"
+   ]
+  ],
+  "gal": [
+   "g:0",
+   "g:1",
+   "g:5",
+   "ig:9"
+  ],
+  "hero": "g:0"
+ }
+}
