@@ -1,0 +1,62 @@
+[
+ {
+  "phone_number": "+55 85 98735-4939",
+  "address": "R. Padre Anchieta, 701 - Monte Castelo, Fortaleza - CE, 60325-505, Brazil",
+  "rating": 4.9,
+  "rating_count": 447,
+  "weekday_hours": [
+   "Monday: 8:00 AM – 7:00 PM",
+   "Tuesday: 8:00 AM – 7:00 PM",
+   "Wednesday: 8:00 AM – 7:00 PM",
+   "Thursday: 8:00 AM – 7:00 PM",
+   "Friday: 8:00 AM – 7:00 PM",
+   "Saturday: 8:00 AM – 6:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 85 98621-2226",
+  "address": "Av. Major Assis, 1568 - Jardim Guanabara, Fortaleza - CE, 60346-372, Brazil",
+  "rating": 4.9,
+  "rating_count": 316,
+  "weekday_hours": [
+   "Monday: 7:00 AM – 8:00 PM",
+   "Tuesday: 7:00 AM – 8:00 PM",
+   "Wednesday: 7:00 AM – 8:00 PM",
+   "Thursday: 7:00 AM – 8:00 PM",
+   "Friday: 7:00 AM – 8:00 PM",
+   "Saturday: 7:00 AM – 8:00 PM",
+   "Sunday: 7:00 AM – 8:00 PM"
+  ]
+ },
+ {
+  "phone_number": "+55 85 99808-5327",
+  "address": "Rua Estado do Rio de Janeiro, 104 - Demócrito Rocha, Fortaleza - CE, 60440-145, Brazil",
+  "rating": 4.9,
+  "rating_count": 109,
+  "weekday_hours": [
+   "Monday: 7:00 AM – 7:00 PM",
+   "Tuesday: 7:00 AM – 7:00 PM",
+   "Wednesday: 7:00 AM – 7:00 PM",
+   "Thursday: 10:00 AM – 12:30 AM",
+   "Friday: 7:00 AM – 7:00 PM",
+   "Saturday: 7:00 AM – 7:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 85 98922-8420",
+  "address": "Av. IX, 285 - Jereissati Setor D, Maracanaú - CE, 61901-090, Brazil",
+  "rating": 4.9,
+  "rating_count": 493,
+  "weekday_hours": [
+   "Monday: Closed",
+   "Tuesday: 9:00 AM – 6:00 PM",
+   "Wednesday: 9:00 AM – 6:00 PM",
+   "Thursday: 9:00 AM – 6:00 PM",
+   "Friday: 9:00 AM – 6:00 PM",
+   "Saturday: 9:00 AM – 6:00 PM",
+   "Sunday: Closed"
+  ]
+ }
+]

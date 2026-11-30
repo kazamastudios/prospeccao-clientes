@@ -649,5 +649,219 @@
    "ig:9"
   ],
   "hero": "g:0"
+ },
+ "87354939": {
+  "ig": "fjbarbearia",
+  "logo": true,
+  "hero": "g:3",
+  "gal": [
+   "g:0",
+   "g:6",
+   "g:8",
+   "g:3"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Corte masculino",
+    "Degradê, navalhado, tesoura ou máquina.",
+    "",
+    "g:1"
+   ],
+   [
+    "Barba",
+    "Toalha quente, navalha e acabamento.",
+    "",
+    "g:4"
+   ],
+   [
+    "Corte + barba",
+    "O combo pra sair renovado.",
+    "",
+    "g:7"
+   ],
+   [
+    "Corte infantil",
+    "Paciência e cuidado com os pequenos.",
+    "",
+    "g:3"
+   ],
+   [
+    "Barba falhada?",
+    "Pigmentação pra disfarçar as falhas.",
+    "",
+    "g:2"
+   ],
+   [
+    "Espaço com sinuca",
+    "Chegou cedo? Tem mesa de sinuca pra esperar.",
+    "",
+    "g:5"
+   ]
+  ],
+  "unidades": [
+   {
+    "nome": "Unidade 1 · Monte Castelo",
+    "endereco": "R. Padre Anchieta, 701 - Monte Castelo, Fortaleza - CE, 60325-505",
+    "q": "FJ Barbearia unidade 01, R. Padre Anchieta, 701 - Monte Castelo, Fortaleza - CE"
+   },
+   {
+    "nome": "Unidade 2 · Monte Castelo",
+    "endereco": "R. Padre Anchieta, 666 - Monte Castelo, Fortaleza - CE",
+    "q": "FJ Barbearia unidade 02, R. Padre Anchieta, 666 - Monte Castelo, Fortaleza - CE"
+   },
+   {
+    "nome": "Unidade 3 · Parquelândia",
+    "endereco": "R. Professor Lino Encarnação, 464 - Parquelândia, Fortaleza - CE",
+    "q": "FJ Barbearia unidade 03, Rua Professor Lino Encarnação, 464 - Parquelândia, Fortaleza - CE"
+   }
+  ]
+ },
+ "86212226": {
+  "ig": "sm_racoes_",
+  "logo": true,
+  "hero": "g:2",
+  "gal": [
+   "g:5",
+   "g:1",
+   "g:4"
+  ],
+  "note": "Preços e horários de banho e tosa pelo WhatsApp.",
+  "cards": [
+   [
+    "Banho e tosa",
+    "Banho, tosa e hidratação com hora marcada.",
+    "",
+    "g:3"
+   ],
+   [
+    "Rações",
+    "Cães e gatos, das marcas que seu pet já conhece.",
+    "",
+    "g:9"
+   ],
+   [
+    "Entrega grátis",
+    "Pediu, chegou: taxa de entrega grátis.",
+    "",
+    "g:8"
+   ],
+   [
+    "Táxi dog grátis",
+    "A gente busca e leva o seu pet.",
+    "",
+    "g:0"
+   ],
+   [
+    "Acessórios e caminhas",
+    "Camas, coleiras, brinquedos e mais.",
+    "",
+    "g:6"
+   ],
+   [
+    "Aberto todo dia",
+    "Das 7h às 20h, inclusive domingo.",
+    "",
+    "g:7"
+   ]
+  ]
+ },
+ "98085327": {
+  "ig": "braga.angelica",
+  "logo": true,
+  "hero": "g:7",
+  "gal": [
+   "g:0",
+   "g:4",
+   "g:5"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Fibra de vidro",
+    "Alongamento fino, resistente e com efeito natural.",
+    "",
+    "g:7"
+   ],
+   [
+    "Manutenção",
+    "Seu alongamento sempre impecável.",
+    "",
+    "g:9"
+   ],
+   [
+    "Blindagem",
+    "Mais resistência pra unha natural.",
+    "",
+    "g:2"
+   ],
+   [
+    "Unhas difíceis e roídas",
+    "Técnica pra quem acha que não tem jeito.",
+    "",
+    "g:1"
+   ],
+   [
+    "Nail art",
+    "Decorações delicadas, do clean ao brilho.",
+    "",
+    "g:3"
+   ],
+   [
+    "Cursos",
+    "Curso iniciante e VIP pra quem quer aprender.",
+    "",
+    "g:8"
+   ]
+  ]
+ },
+ "89228420": {
+  "ig": "mariabonett_espacodabeleza",
+  "logo": true,
+  "hero": "g:2",
+  "gal": [
+   "g:4",
+   "g:5",
+   "g:0"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Unhas em gel e acrílico",
+    "Alongamento, manutenção e esmaltação.",
+    "",
+    "g:3"
+   ],
+   [
+    "Pé e mão",
+    "O clássico, muito bem-feito.",
+    "",
+    "g:8"
+   ],
+   [
+    "Cílios",
+    "Extensão de cílios pra um olhar marcante.",
+    "",
+    "g:6"
+   ],
+   [
+    "Sobrancelhas",
+    "Design personalizado com henna.",
+    "",
+    "g:7"
+   ],
+   [
+    "Cabelos",
+    "Cortes, mechas, tranças e penteados.",
+    "",
+    "g:1"
+   ],
+   [
+    "Estética",
+    "Limpeza de pele, depilação e spa dos pés.",
+    "",
+    "g:2"
+   ]
+  ]
  }
 }

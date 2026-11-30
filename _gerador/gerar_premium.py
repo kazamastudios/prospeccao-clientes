@@ -238,6 +238,10 @@ NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
  "88682264": ("celular", "Altech Cell", "Altech", "Cell"),
  "94051380": ("oficina", "Oficina Lenno Car", "Lenno", "Car"),
  "91995782": ("pet", "Patas e Manhas Pet Shop", "Patas", "e Manhas"),
+ "87354939": ("barber", "FJ Barbearia", "FJ", "Barbearia"),
+ "86212226": ("pet", "Pet Shop SM Rações", "SM", "Rações"),
+ "98085327": ("nail", "Angelica Braga Nail Design", "Angelica", "Braga"),
+ "89228420": ("nail", "Esmalteria Maria Bonett", "Maria", "Bonett"),
 }
 
 # página de links: lista de unidades (quando há mais de uma)
@@ -304,13 +308,15 @@ def linha_horario(iv):
 def endereco(addr):
     addr = addr.replace(", Brazil", "")
     cep = (re.search(r"\d{5}-\d{3}", addr) or [""])[0]
-    antes = addr.split(", Fortaleza")[0]
+    m = re.search(r", ([^,]+?) - ([A-Z]{2})(?=,|$)", addr)
+    cidade, uf = (m.group(1), m.group(2)) if m else ("Fortaleza", "CE")
+    antes = addr[:m.start()] if m else addr.split(", Fortaleza")[0]
     toks = [t.strip() for t in antes.split(" - ")]
-    bairro = toks[-1] if len(toks) > 1 else "Fortaleza"
+    bairro = toks[-1] if len(toks) > 1 else cidade
     resto = toks[:-1] if len(toks) > 1 else toks
     rua = next((t for t in resto if re.search(r",\s*\S*\d", t)), resto[0])
     extra = [t for t in resto if t != rua]
-    return rua, " · ".join(extra), bairro, cep, addr
+    return rua, " · ".join(extra), bairro, cep, addr, cidade, uf
 
 def slug(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
@@ -345,7 +351,7 @@ def gerar(p, pasta):
     def srcpath(spec):
         t, x = spec.split(":")
         return {"ig": f"ig/{CD['ig']}_{x}.jpg", "g": f"g/{key}_{x}.jpg", "menu": f"menu/express_{x}.jpg", "stock": f"stock/{x}.jpg"}[t]
-    rua, extra, bairro, cep, addr_full = endereco(p["address"])
+    rua, extra, bairro, cep, addr_full, cidade, uf = endereco(p["address"])
     H = horas(p)
     dias_abertos = sum(1 for d in range(7) if H.get(d))
     nota = f"{p.get('rating', 0):.1f}".replace(".", ",")
@@ -400,7 +406,7 @@ def gerar(p, pasta):
     gal = f'<figure class="frame big rv">{svg(big_ic, 1.2)}{img(1 if len(FOTOS) > 1 else 0, 1200)}<figcaption>{E(big_cap)}</figcaption></figure>' + "".join(
         f'<figure class="frame rv">{svg(i, 1.4)}{img(j + 2, 700)}<figcaption>{E(c)}</figcaption></figure>' for j, (i, c) in enumerate(N["gal"][1:]))
     hero_photo = (f'<div class="photo" style="background-image:url(\'{FOTOS[0]}=w1800-k-no\')"></div>' if FOTOS else "")
-    svc_html = ""; uses_stock = False
+    svc_html = ""; uses_stock = False; n_ig = 0
     if CD:
         gl = CD["gal"]
         gal = (f'<figure class="frame big rv"><img src="img/g1.jpg" alt="{E(nome)}" loading="lazy"><figcaption>{E(big_cap)}</figcaption></figure>' +
@@ -433,7 +439,7 @@ def gerar(p, pasta):
         tiles = "".join(f'<a class="igp rv" href="{igurl}" target="_blank" rel="noopener"><img src="img/p{i+1}.jpg" alt="Post de @{E(ig_user)}" loading="lazy"><span class="ov"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#fff"/></svg></span></a>' for i in range(len(POSTS)))
         feed_url = CD.get("feed", "")
         gal = f"""<div class="igh rv">
-    <a class="igme" href="{igurl}" target="_blank" rel="noopener"><img src="img/logo.jpg" alt="{E(nome)}"><span><b>@{E(ig_user)}</b><small id="igsub">Últimos posts do Instagram</small></span></a>
+    <a class="igme" href="{igurl}" target="_blank" rel="noopener"><img src="img/logo.jpg" alt="{E(nome)}"><span><b>@{E(ig_user)}</b><small id="igsub">{"Siga no Instagram" if not n_ig else "Últimos posts do Instagram"}</small></span></a>
     <a class="igfollow" href="{igurl}" target="_blank" rel="noopener">Seguir no Instagram &#8599;</a>
   </div>
   <div class="igg" id="igfeed">{tiles}</div>
@@ -459,7 +465,7 @@ def gerar(p, pasta):
   fetch(FEED).then(function(r){{return r.ok?r.json():null}}).then(function(d){{if(!d)return; draw(d); try{{localStorage.setItem(KEY,JSON.stringify({{t:Date.now(),d:d}}))}}catch(e){{}}}}).catch(function(){{}});
 }})();
 </script>"""
-    gal_note = (f"Prévia com os posts atuais do perfil. No site no ar, este bloco puxa os posts novos do Instagram automaticamente." if CD else f"Fotos do perfil da {E(nome)} no Google Maps." if FOTOS else f"Imagens ilustrativas: no site final entram as fotos reais da {E(nome)}.")
+    gal_note = (("Fotos do perfil no Google." if not n_ig else "Prévia com os posts atuais do perfil.") + " No site no ar, este bloco puxa os posts novos do Instagram automaticamente." if CD else f"Fotos do perfil da {E(nome)} no Google Maps." if FOTOS else f"Imagens ilustrativas: no site final entram as fotos reais da {E(nome)}.")
     stat3 = (f'<div class="stat rv"><b data-count="{dias_abertos}">0</b><span>Dias por semana abertos pra você</span></div>'
              if 0 < dias_abertos < 7 else
              '<div class="stat rv"><b data-count="7">0</b><span>Dias por semana abertos pra você</span></div>' if dias_abertos == 7 else "")
@@ -469,7 +475,7 @@ def gerar(p, pasta):
         for d in [1, 2, 3, 4, 5, 6, 0]) if H else "<li><span>Horário</span><span>Consulte pelo WhatsApp</span></li>"
     svc_js = json.dumps(N["services"], ensure_ascii=False)
     schema = json.dumps({"@context": "https://schema.org", "@type": N["schema"], "name": nome,
-        "address": {"@type": "PostalAddress", "streetAddress": rua, "addressLocality": "Fortaleza", "addressRegion": "CE", "postalCode": cep, "addressCountry": "BR"},
+        "address": {"@type": "PostalAddress", "streetAddress": rua, "addressLocality": cidade, "addressRegion": uf, "postalCode": cep, "addressCountry": "BR"},
         "telephone": p.get("phone_number", ""), "aggregateRating": {"@type": "AggregateRating", "ratingValue": f"{p.get('rating', 0):.1f}", "reviewCount": str(aval)}}, ensure_ascii=False)
     brand = svg(N["brand_icon"], 5).replace('stroke-width="5"', f'stroke="{T["AC"]}" stroke-width="6"')
     if CD and CD.get("logo"): brand = '<img src="img/logo.jpg" alt="" class="lg">'
@@ -512,20 +518,20 @@ def gerar(p, pasta):
     else:
         uni_label, uni_t, uni_lead = "Onde estamos", ("Onde", "estamos"), "Toque em Como chegar e o Google Maps te leva até a gente."
         rua_full = rua + (", " + extra if extra else "")
-        lis = (f'<li><div class="uni solo on"><b>{E(rua_full)}</b><small>{E(bairro)} · Fortaleza – CE{' · ' + cep if cep else ''}<br>WhatsApp {E(tel_fmt)}</small>'
+        lis = (f'<li><div class="uni solo on"><b>{E(rua_full)}</b><small>{E(bairro)} · {E(cidade)} – {uf}{' · ' + cep if cep else ''}<br>WhatsApp {E(tel_fmt)}</small>'
                f'<span class="acts"><a href="{E(maps)}" target="_blank" rel="noopener">Como chegar &#8599;</a><a href="tel:+{dig}">Ligar</a></span></div></li>')
         q0, uni_js = nome + ", " + addr_full, ""
-    desc = f"{nome}: {N['label'].lower()} em {bairro}, Fortaleza. Nota {nota} com {aval_s} avaliações no Google. {N['cta']} pelo WhatsApp."
+    desc = f"{nome}: {N['label'].lower()} em {bairro}, {cidade}. Nota {nota} com {aval_s} avaliações no Google. {N['cta']} pelo WhatsApp."
 
     index = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{E(nome)} · {E(N['label'])} em {E(bairro)}, Fortaleza</title>
+<title>{E(nome)} · {E(N['label'])} em {E(bairro)}, {E(cidade)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="{T['BG']}">
-<meta property="og:title" content="{E(nome)} · Fortaleza">
+<meta property="og:title" content="{E(nome)} · {E(cidade)}">
 <meta property="og:description" content="Nota {nota} no Google. {E(N['cta'])} pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -545,7 +551,7 @@ def gerar(p, pasta):
 
 <header class="hero">
   <div class="fx" aria-hidden="true"></div>{hero_photo}
-  <div class="eyebrow"><i></i>{E(N['label'])}<span>·</span>{E(bairro)}<span>·</span>Fortaleza</div>
+  <div class="eyebrow"><i></i>{E(N['label'])}<span>·</span>{E(bairro)}<span>·</span>{E(cidade)}</div>
   <h1 class="mega" aria-label="{E(nome)}">{mega}</h1>
   <div class="hero-foot">
     <div>
@@ -625,7 +631,7 @@ def gerar(p, pasta):
 </section>
 
 <footer>
-  <span>© {E(nome)} · Fortaleza – CE · <a class="kz" href="https://kazamastudios.com.br/" target="_blank" rel="noopener">feito por Kazama Studios</a></span>
+  <span>© {E(nome)} · {E(cidade)} – {uf} · <a class="kz" href="https://kazamastudios.com.br/" target="_blank" rel="noopener">feito por Kazama Studios</a></span>
   <nav><a href="links/">Todos os links</a><a href="#servicos">{'Cardápio' if nk in ('burger','acai') else 'Serviços'}</a><a href="#horario">Horário</a></nav>
 </footer>
 
@@ -706,7 +712,7 @@ def gerar(p, pasta):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E((ca + ' ' + cb).strip())} · Links</title>
-<meta name="description" content="{E(N['links_cta'])}, veja {E(N['links_svc'][0].lower())}, siga no Instagram e chegue na {E(nome)}, Fortaleza.">
+<meta name="description" content="{E(N['links_cta'])}, veja {E(N['links_svc'][0].lower())}, siga no Instagram e chegue na {E(nome)}, {E(cidade)}.">
 <meta name="theme-color" content="{T['BG']}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -718,7 +724,7 @@ def gerar(p, pasta):
 <main>
   <div class="avatar"><div style="position:relative;overflow:hidden">{avatar}<span style="position:absolute;inset:0">{avatar_img}</span></div></div>
   <h1>{E(ca)}{(" <em>" + E(cb) + "</em>") if cb else ""}</h1>
-  <p class="sub">{E(N['label'])} · {E(bairro)}, Fortaleza</p>
+  <p class="sub">{E(N['label'])} · {E(bairro)}, {E(cidade)}</p>
   <div class="meta">
     <span class="chip" id="status"><i></i><span>…</span></span>
     <span class="chip"><span class="stars">★</span> {nota} · {aval_s} avaliações</span>
