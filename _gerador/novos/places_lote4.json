@@ -1,0 +1,107 @@
+[
+ {
+  "phone_number": "+55 86 98899-2255",
+  "address": "Av. Cel. Costa Araújo, 2255 - Fátima, Teresina - PI, 64049-460, Brazil",
+  "rating": 5.0,
+  "rating_count": 684,
+  "weekday_hours": [
+   "Monday: 9:00 AM – 8:00 PM",
+   "Tuesday: 9:00 AM – 8:00 PM",
+   "Wednesday: 9:00 AM – 8:00 PM",
+   "Thursday: 9:00 AM – 8:00 PM",
+   "Friday: 9:00 AM – 8:00 PM",
+   "Saturday: 9:00 AM – 6:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 82 99936-3449",
+  "address": "R. Dr. Fernando Aranha Saraiva Barbosa, 606 - Jatiúca, Maceió - AL, 57036-000, Brazil",
+  "rating": 5.0,
+  "rating_count": 576,
+  "weekday_hours": [
+   "Monday: 9:00 AM – 8:00 PM",
+   "Tuesday: 9:00 AM – 8:00 PM",
+   "Wednesday: 9:00 AM – 8:00 PM",
+   "Thursday: 9:00 AM – 8:00 PM",
+   "Friday: 9:00 AM – 8:00 PM",
+   "Saturday: 9:00 AM – 7:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 71 98783-8804",
+  "address": "R. Alto do Saldanha, 17 - Brotas, Salvador - BA, 40280-070, Brazil",
+  "rating": 4.9,
+  "rating_count": 692,
+  "weekday_hours": [
+   "Monday: Closed",
+   "Tuesday: 9:00 AM – 6:00 PM",
+   "Wednesday: 9:00 AM – 6:00 PM",
+   "Thursday: 9:00 AM – 6:00 PM",
+   "Friday: 9:00 AM – 6:00 PM",
+   "Saturday: 9:00 AM – 6:00 PM",
+   "Sunday: 8:00 AM – 1:00 PM"
+  ]
+ },
+ {
+  "phone_number": "+55 83 99889-6913",
+  "address": "Av. Rui Barbosa, 516 - Torre, João Pessoa - PB, 58040-490, Brazil",
+  "rating": 5.0,
+  "rating_count": 367,
+  "weekday_hours": [
+   "Monday: 9:00 AM – 8:00 PM",
+   "Tuesday: 9:00 AM – 8:00 PM",
+   "Wednesday: 9:00 AM – 8:00 PM",
+   "Thursday: 9:00 AM – 8:00 PM",
+   "Friday: 9:00 AM – 8:00 PM",
+   "Saturday: 9:00 AM – 6:30 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 86 99468-1717",
+  "address": "Av. Sen. Area Leão, 1000 - Jóquei, Teresina - PI, 64049-110, Brazil",
+  "rating": 5.0,
+  "rating_count": 96,
+  "weekday_hours": [
+   "Monday: 9:00 AM – 8:00 PM",
+   "Tuesday: 9:00 AM – 8:00 PM",
+   "Wednesday: 9:00 AM – 8:00 PM",
+   "Thursday: 9:00 AM – 8:00 PM",
+   "Friday: 9:00 AM – 8:00 PM",
+   "Saturday: 9:00 AM – 7:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 86 98827-2124",
+  "address": "Av. União, 2841, B - Memorare, Teresina - PI, 64009-500, Brazil",
+  "rating": 5.0,
+  "rating_count": 324,
+  "weekday_hours": [
+   "Monday: 9:00 AM – 8:00 PM",
+   "Tuesday: 9:00 AM – 8:00 PM",
+   "Wednesday: 9:00 AM – 8:00 PM",
+   "Thursday: 9:00 AM – 8:00 PM",
+   "Friday: 9:00 AM – 6:00 PM",
+   "Saturday: 9:00 AM – 8:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 81 99226-4445",
+  "address": "R. Arabaiana, 224 - Brasília Teimosa, Recife - PE, 51010-200, Brazil",
+  "rating": 4.8,
+  "rating_count": 486,
+  "weekday_hours": [
+   "Monday: 6:00 PM – 2:00 AM",
+   "Tuesday: 6:00 PM – 2:00 AM",
+   "Wednesday: 6:00 PM – 2:00 AM",
+   "Thursday: 6:00 PM – 2:00 AM",
+   "Friday: 6:00 PM – 2:00 AM",
+   "Saturday: 6:00 PM – 2:00 AM",
+   "Sunday: 6:00 PM – 2:00 AM"
+  ]
+ }
+]
