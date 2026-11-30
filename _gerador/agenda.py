@@ -120,7 +120,7 @@ def montar(pasta, passo=0.5):
 {head}<style>{css}{CSS}</style>
 </head>
 <body>
-<div class="ribbon">Prévia do agendamento online · Kazama Studios</div>
+<div class="ribbon">Modelo de demonstração · Kazama Studios</div>
 <main>
   {avatar}
   {h1}
@@ -132,7 +132,7 @@ def montar(pasta, passo=0.5):
     <section class="ag-step off" id="st4"><h2><b>4</b>Seu nome</h2><input id="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?"><textarea id="obs" placeholder="Observação (opcional)"></textarea></section>
     <p class="ag-sum" id="sum"></p>
     <button class="ag-go" id="go" type="button" disabled>{CAL}Confirmar pelo WhatsApp</button>
-    <p class="ag-note">Nesta prévia o pedido chega pronto no WhatsApp. Na versão completa, os horários ocupados somem sozinhos e o cliente recebe a confirmação na hora.</p>
+    <p class="ag-note">O pedido chega pronto no WhatsApp e a confirmação do horário é feita por lá.</p>
   </div>
   <a class="ag-back" href="../">Voltar para o site</a>
 </main>
