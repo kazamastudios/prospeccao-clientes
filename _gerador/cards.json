@@ -446,7 +446,19 @@
    "g:3",
    "g:5"
   ],
-  "hero": "g:0"
+  "hero": "g:0",
+  "unidades": [
+   {
+    "nome": "Unidade Granja Portugal",
+    "endereco": "R. Gustavo Barroso, 627 - Granja Portugal, Fortaleza - CE, 60540-815",
+    "q": "La Casa de Açaí, R. Gustavo Barroso, 627 - Granja Portugal, Fortaleza - CE, 60540-815"
+   },
+   {
+    "nome": "Unidade Rodolfo Teófilo",
+    "endereco": "R. Francisca Clotilde, 770 - Rodolfo Teófilo, Fortaleza - CE",
+    "q": "La Casa de Açaí, R. Francisca Clotilde, 770 - Rodolfo Teófilo, Fortaleza - CE"
+   }
+  ]
  },
  "87805785": {
   "ig": "universodoacai",
@@ -495,7 +507,49 @@
    "g:4",
    "g:5"
   ],
-  "hero": "g:3"
+  "hero": "g:3",
+  "unidades": [
+   {
+    "nome": "Unidade Parquelândia",
+    "endereco": "R. Amadeu Furtado, 676 - Parquelândia, Fortaleza - CE, 60455-485",
+    "q": "Universo do Açaí, R. Amadeu Furtado, 676 - Parquelândia, Fortaleza - CE, 60455-485"
+   },
+   {
+    "nome": "Unidade Jóquei Clube",
+    "endereco": "Av. Senador Fernandes Távora, 590 - Jóquei Clube, Fortaleza - CE, 60510-114",
+    "q": "Universo do Açaí, Av. Senador Fernandes Távora, 590 - Jóquei Clube, Fortaleza - CE, 60510-114"
+   },
+   {
+    "nome": "Unidade São Cristóvão",
+    "endereco": "Av. Castelo de Castro, 675 - Conj. São Cristóvão, Fortaleza - CE, 60870-066",
+    "q": "Universo do Açaí, Av. Castelo de Castro, 675 - Conj. São Cristóvão, Fortaleza - CE, 60870-066"
+   },
+   {
+    "nome": "Unidade Indústria",
+    "endereco": "R. Macambira, 166 - Jangurussu, Fortaleza - CE, 60865-340",
+    "q": "Universo do Açaí, R. Macambira, 166 - Jangurussu, Fortaleza - CE, 60865-340"
+   },
+   {
+    "nome": "Unidade Maraponga",
+    "endereco": "R. Benjamim Brasil, 1685, Lojas 06/07 - Maraponga, Fortaleza - CE, 60711-442",
+    "q": "Universo do Açaí, R. Benjamim Brasil, 1685, Lojas 06/07 - Maraponga, Fortaleza - CE, 60711-442"
+   },
+   {
+    "nome": "Unidade Lago Jacarey",
+    "endereco": "Av. Viena Weyne, 370, Loja 9 - Cambeba, Fortaleza - CE, 60822-180",
+    "q": "Universo do Açaí, Av. Viena Weyne, 370, Loja 9 - Cambeba, Fortaleza - CE, 60822-180"
+   },
+   {
+    "nome": "Unidade Aerolândia",
+    "endereco": "R. Aspirante Mendes, 1020 - Aerolândia, Fortaleza - CE, 60850-705",
+    "q": "Universo do Açaí, R. Aspirante Mendes, 1020 - Aerolândia, Fortaleza - CE, 60850-705"
+   },
+   {
+    "nome": "Unidade Eusébio",
+    "endereco": "Av. Eusébio de Queiroz, 4915 - Centro, Eusébio - CE, 61760-051",
+    "q": "Universo do Açaí, Av. Eusébio de Queiroz, 4915 - Centro, Eusébio - CE, 61760-051"
+   }
+  ]
  },
  "92565098": {
   "ig": "oldcutbarbershop",

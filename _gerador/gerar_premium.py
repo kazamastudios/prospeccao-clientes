@@ -1,4 +1,4 @@
-"""Gera o site premium (index.html) + página de links (links.html) de cada negócio.
+"""Gera o site premium (index.html) + página de links (links/index.html, aberta em /links) de cada negócio.
 Uso: python3 gerar_premium.py places.json saida/ [digitos8,digitos8,...]
 """
 import json, re, sys, os, html, urllib.parse, unicodedata
@@ -223,7 +223,7 @@ NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
  "98298819": ("estetica", "Renata Nunes Estética", "Renata", "Nunes"),
  "96296151": ("estetica", "Clínica Elizabeth Pinheiro", "Elizabeth", "Pinheiro"),
  "88850344": ("estetica", "Dra. Chris Marchetti", "Chris", "Marchetti"),
- "88889916": ("burger", "Hamburgueria Hamburguês", "Hambur", "guês"),
+ "88889916": ("burger", "Hamburgueria Hamburguês", "Hamburguês", ""),
  "94514928": ("burger", "Prime Burger Cidade 2000", "Prime", "Burger"),
  "89747192": ("burger", "Burger Express Combos", "Burger", "Express"),
  "98104478": ("acai", "La Casa de Açaí", "La Casa", "de Açaí"),
@@ -369,7 +369,7 @@ def gerar(p, pasta):
         ".sc p{font-size:13.5px;opacity:.85;margin-top:6px;line-height:1.35;color:#fff}"
         ".sc .go{display:inline-flex;margin-top:12px;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;color:#fff;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);transition:background .3s}.sc:hover .go{background:var(--brass);color:var(--onac);border-color:var(--brass)}"
         "@media(max-width:560px){.sc{border-radius:16px}.sc .b{left:12px;right:12px;bottom:12px}.sc p{font-size:12px}.sc .go{padding:6px 10px;font-size:12px;margin-top:8px}.sc .pr{font-size:11.5px;padding:5px 9px}}"
-        ".igh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}"".igme{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.igme img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--brass)}"".igme b{display:block;font-size:17px}.igme small{display:block;font-size:12.5px;opacity:.65;margin-top:2px}"".igfollow{font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px;background:var(--brass);color:var(--onac);text-decoration:none;transition:transform .3s var(--ease)}.igfollow:hover{transform:translateY(-2px)}"".igg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}"".igp{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--ink-2)}"".igp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease)}.igp:hover img{transform:scale(1.06)}"".igp .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;background:rgba(0,0,0,.45);color:#fff;opacity:0;transition:opacity .35s}.igp:hover .ov{opacity:1}"".igp .ov svg{width:30px;height:30px;stroke:#fff}.igp .ov small{font-size:12.5px;line-height:1.4}"".igp .vd{position:absolute;top:10px;right:10px;color:#fff;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.6)}""@media(max-width:560px){.igg{gap:4px}.igp{border-radius:4px}.igme img{width:44px;height:44px}.igfollow{width:100%;text-align:center}}"
+        ".igh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}"".igme{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.igme img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--brass)}"".igme b{display:block;font-size:17px}.igme small{display:block;font-size:12.5px;opacity:.65;margin-top:2px}"".igfollow{font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px;background:var(--brass);color:var(--onac);text-decoration:none;transition:transform .3s var(--ease)}.igfollow:hover{transform:translateY(-2px)}"".igg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}"".igp{position:relative;display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--ink-2)}"".igp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease)}.igp:hover img{transform:scale(1.06)}"".igp .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;background:rgba(0,0,0,.45);color:#fff;opacity:0;transition:opacity .35s}.igp:hover .ov{opacity:1}"".igp .ov svg{width:30px;height:30px;stroke:#fff}.igp .ov small{font-size:12.5px;line-height:1.4}"".igp .vd{position:absolute;top:10px;right:10px;color:#fff;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.6)}""@media(max-width:560px){.igg{gap:4px}.igp{border-radius:4px}.igme img{width:44px;height:44px}.igfollow{width:100%;text-align:center}}"
         "h1.mega em{display:inline-flex}h1.mega em .c{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em;color:var(--brass)}")
 
     marquee = "".join(f"<span>{E(w)}</span>" for w in N["marquee"]) * 2
@@ -401,10 +401,10 @@ def gerar(p, pasta):
         svc_html = '<div class="svc2">' + "".join(cards) + "</div>"
         import glob as _g
         igf = sorted(_g.glob(os.path.join(IMGROOT, "ig", CD["ig"] + "_*.jpg")), key=lambda f: int(f.rsplit("_", 1)[1][:-4]))
-        POSTS = [os.path.relpath(f, IMGROOT) for f in igf][:6]
+        POSTS = [os.path.relpath(f, IMGROOT) for f in igf][:8]
         n_ig = len(POSTS)
         for gs in CD["gal"] + [f"g:{i}" for i in range(8)]:
-            if len(POSTS) >= 6: break
+            if len(POSTS) >= 8: break
             sp_ = srcpath(gs)
             if os.path.exists(os.path.join(IMGROOT, sp_)) and sp_ not in POSTS: POSTS.append(sp_)
         CD["_posts"] = POSTS
@@ -420,19 +420,19 @@ def gerar(p, pasta):
 /* ====== FEED DO INSTAGRAM ======
    Cole em FEED a URL do feed JSON (ex.: https://feeds.behold.so/SEU_ID).
    Com a URL preenchida, os posts mais recentes aparecem aqui sozinhos.
-   Vazio = mostra as fotos salvas em img/p1..p6.jpg. */
+   Vazio = mostra as fotos salvas em img/p1..p8.jpg. */
 (function(){{
   var FEED={json.dumps(feed_url)}, KEY='igfeed:'+FEED, box=document.getElementById('igfeed');
   if(!FEED) return;
   function esc(t){{return String(t||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}}
   function draw(d){{
     var ps=(d&&d.posts)||[]; if(!ps.length) return;
-    box.innerHTML=ps.slice(0,6).map(function(p){{
+    var keep=[].slice.call(box.children);box.innerHTML=ps.slice(0,8).map(function(p){{
       var src=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl||p.img;
       var vid=/VIDEO|REEL/.test(p.mediaType||'')?'<span class="vd">&#9654;</span>':'';
       var cap=(p.prunedCaption||p.caption||'').slice(0,90);
       return '<a class="igp in" href="'+esc(p.permalink||p.link||'{igurl}')+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(cap||'Post do Instagram')+'" loading="lazy">'+vid+'<span class="ov"><small>'+esc(cap)+'</small></span></a>';
-    }}).join('');
+    }}).join('');keep.slice(Math.min(ps.length,8)).forEach(function(n){{box.appendChild(n)}});
   }}
   try{{var c=JSON.parse(localStorage.getItem(KEY)||'null'); if(c&&Date.now()-c.t<216e5){{draw(c.d);return;}}}}catch(e){{}}
   fetch(FEED).then(function(r){{return r.ok?r.json():null}}).then(function(d){{if(!d)return; draw(d); try{{localStorage.setItem(KEY,JSON.stringify({{t:Date.now(),d:d}}))}}catch(e){{}}}}).catch(function(){{}});
@@ -453,6 +453,35 @@ def gerar(p, pasta):
     brand = svg(N["brand_icon"], 5).replace('stroke-width="5"', f'stroke="{T["AC"]}" stroke-width="6"')
     if CD and CD.get("logo"): brand = '<img src="img/logo.jpg" alt="" class="lg">'
     h_a, h_b = N["hero"]; f_a, f_b = N["final"]; st_a, st_b = N["svc_title"]
+    # mapa (Google Maps embutido, sem chave de API). Várias lojas: "unidades" no cards.json,
+    # lista de {"nome": ..., "endereco": ..., "q": "texto de busca no Maps"}
+    MAPA_CSS = (
+    ".mapa{margin-top:clamp(36px,6vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:stretch}"
+    ".mapa.solo{grid-template-columns:1fr}"
+    ".mapa .frame-map{position:relative;min-height:340px;border-radius:20px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(var(--fgr),.12)}"
+    ".mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.9)}"
+    ".unis{list-style:none;display:flex;flex-direction:column;gap:10px;max-height:460px;overflow:auto;padding-right:4px}"
+    ".unis h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}"
+    ".uni{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 16px;border-radius:14px;background:transparent;border:1px solid rgba(var(--fgr),.14);transition:border-color .3s,background .3s}"
+    ".uni:hover{border-color:rgba(var(--fgr),.35)}"
+    ".uni.on{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,transparent)}"
+    ".uni svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--brass)}"
+    ".uni b{display:block;font-size:15.5px}.uni small{display:block;font-size:13px;color:var(--bone-dim);margin-top:3px;line-height:1.4}"
+    ".uni a{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--brass);text-decoration:none}"
+    "@media(max-width:820px){.mapa{grid-template-columns:1fr}.mapa .frame-map{min-height:300px}.unis{max-height:none}}"
+    )
+    def _emb(q): return "https://www.google.com/maps?q=" + urllib.parse.quote(q) + "&output=embed"
+    def _src(q): return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q)
+    PINI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+    unis = (CD or {}).get("unidades") or []
+    if len(unis) > 1:
+        lis = "".join(f'<li><button type="button" class="uni{' on' if i == 0 else ''}" data-q="{E(_emb(u['q']))}">{PINI}<span><b>{E(u['nome'])}</b><small>{E(u['endereco'])}</small>'
+                      f'<a href="{E(_src(u['q']))}" target="_blank" rel="noopener">Como chegar &#8599;</a></span></button></li>' for i, u in enumerate(unis))
+        mapa = (f'<div class="mapa rv" id="mapa"><ul class="unis"><li><h3>{len(unis)} unidades</h3></li>{lis}</ul>'
+                f'<div class="frame-map"><iframe id="mapframe" src="{E(_emb(unis[0]['q']))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa das unidades" allowfullscreen></iframe></div></div>'
+                '<script>document.querySelectorAll(".uni").forEach(function(b){b.addEventListener("click",function(e){if(e.target.closest("a"))return;document.querySelectorAll(".uni").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("mapframe").src=b.dataset.q;})});</script>')
+    else:
+        mapa = f'<div class="mapa solo rv" id="mapa"><div class="frame-map"><iframe src="{E(_emb(nome + ", " + addr_full))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa" allowfullscreen></iframe></div></div>'
     addr_line2 = f"<br><em>{E(extra)}</em>" if extra else ""
     desc = f"{nome}: {N['label'].lower()} em {bairro}, Fortaleza. Nota {nota} com {aval_s} avaliações no Google. {N['cta']} pelo WhatsApp."
 
@@ -470,15 +499,15 @@ def gerar(p, pasta):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
 <script type="application/ld+json">{schema}</script>
-<style>{css}{mega_css}</style>
+<style>{css}{mega_css}{MAPA_CSS}</style>
 </head>
 <body>
-<div class="pre" aria-hidden="true"><span>{E(ca)} {E(cb)}</span></div>
+<div class="pre" aria-hidden="true"><span>{E((ca + ' ' + cb).strip())}</span></div>
 <div class="ribbon">Modelo de demonstração feito pela Kazama Digital · {"fotos do Instagram e Google do negócio" if CD else "fotos do Google Maps" if FOTOS else "fotos ilustrativas"}</div>
 
 <nav class="top">
-  <a class="brand" href="#">{brand}{E(ca)} {E(cb)}</a>
-  <div class="links"><a href="#servicos">{E(st_a + ' ' + st_b).capitalize() if nk in ('burger','acai') else 'Serviços'}</a><a href="#casa">A casa</a><a href="#visite">Visite</a><a href="links.html">Links</a></div>
+  <a class="brand" href="#">{brand}{E((ca + ' ' + cb).strip())}</a>
+  <div class="links"><a href="#servicos">{E(st_a + ' ' + st_b).capitalize() if nk in ('burger','acai') else 'Serviços'}</a><a href="#casa">A casa</a><a href="#visite">Visite</a><a href="/links">Links</a></div>
   <a class="pill" href="{E(wa)}" target="_blank" rel="noopener"><span class="dot"></span>{E(N['cta_short'])}</a>
 </nav>
 
@@ -548,6 +577,7 @@ def gerar(p, pasta):
       </div>
     </div>
   </div>
+  {mapa}
 </section>
 
 <section class="final">
@@ -557,7 +587,7 @@ def gerar(p, pasta):
 
 <footer>
   <span>© {E(nome)} · Fortaleza – CE</span>
-  <nav><a href="links.html">Todos os links</a><a href="#servicos">{'Cardápio' if nk in ('burger','acai') else 'Serviços'}</a><a href="#visite">Horário</a></nav>
+  <nav><a href="/links">Todos os links</a><a href="#servicos">{'Cardápio' if nk in ('burger','acai') else 'Serviços'}</a><a href="#visite">Horário</a></nav>
 </footer>
 
 <div class="dock">
@@ -618,25 +648,25 @@ def gerar(p, pasta):
      "tel": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
      "web": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
     }
-    cfg = {"wa": dig, "waMsg": N["msg"].replace("pelo site", "pelo link da bio"), "instagram": ig_user, "maps": maps, "tel": "+" + dig, "site": "index.html"}
+    cfg = {"wa": dig, "waMsg": N["msg"].replace("pelo site", "pelo link da bio"), "instagram": ig_user, "maps": maps, "tel": "+" + dig, "site": "/"}
     links_list = [
       {"cls": "main", "ic": "wa", "t": N["links_cta"], "s": N["links_main_sub"], "h": "WA"},
-      {"ic": "list", "t": N["links_svc"][0], "s": N["links_svc"][1], "h": "index.html#servicos"},
+      {"ic": "list", "t": N["links_svc"][0], "s": N["links_svc"][1], "h": "/#servicos"},
       {"ic": "ig", "t": "Instagram", "s": "IG", "h": "IG"},
       {"ic": "pin", "t": "Como chegar", "s": f"{rua} · {bairro}", "h": "MAPS"},
       {"ic": "star", "t": "Avaliar no Google", "s": "Sua opinião ajuda muito a gente", "h": "MAPS"},
       {"ic": "tel", "t": "Ligar", "s": tel_fmt, "h": "TEL"},
-      {"ic": "web", "t": "Site completo", "s": f"Conheça a {ca} {cb}", "h": "index.html"},
+      {"ic": "web", "t": "Site completo", "s": f"Conheça a {(ca + ' ' + cb).strip()}", "h": "/"},
     ]
     avatar_img = (f'<img src="{FOTOS[0]}=w300-h300-k-no" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.remove()">' if FOTOS else "")
-    if CD: avatar_img = '<img src="img/logo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff">'
+    if CD: avatar_img = '<img src="/img/logo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff">'
     avatar = svg(N["brand_icon"], 5).replace('stroke-width="5"', f'stroke="{T["AC"]}" stroke-width="5"').replace("<svg ", '<svg style="width:46px;height:46px" ')
     links = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{E(ca)} {E(cb)} · Links</title>
+<title>{E((ca + ' ' + cb).strip())} · Links</title>
 <meta name="description" content="{E(N['links_cta'])}, veja {E(N['links_svc'][0].lower())}, siga no Instagram e chegue na {E(nome)}, Fortaleza.">
 <meta name="theme-color" content="{T['BG']}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -648,7 +678,7 @@ def gerar(p, pasta):
 <div class="ribbon">Modelo de demonstração · Kazama Digital</div>
 <main>
   <div class="avatar"><div style="position:relative;overflow:hidden">{avatar}<span style="position:absolute;inset:0">{avatar_img}</span></div></div>
-  <h1>{E(ca)} <em>{E(cb)}</em></h1>
+  <h1>{E(ca)}{(" <em>" + E(cb) + "</em>") if cb else ""}</h1>
   <p class="sub">{E(N['label'])} · {E(bairro)}, Fortaleza</p>
   <div class="meta">
     <span class="chip" id="status"><i></i><span>…</span></span>
@@ -656,7 +686,7 @@ def gerar(p, pasta):
   </div>
   <ul id="list"></ul>
   <div class="social" id="social"></div>
-  <footer>{E(nome)}<br>{E(rua)}{(' · ' + E(extra)) if extra else ''}<br><a href="index.html">Ver site completo</a></footer>
+  <footer>{E(nome)}<br>{E(rua)}{(' · ' + E(extra)) if extra else ''}<br><a href="/">Ver site completo</a></footer>
 </main>
 <script>
 {STATUS_JS}
@@ -696,7 +726,8 @@ def gerar(p, pasta):
         for i, ps in enumerate(CD["_posts"]): shutil.copy(os.path.join(IMGROOT, ps), os.path.join(out, "img", f"p{i+1}.jpg"))
         cp(CD.get("hero", "g:0"), "hero.jpg")
         shutil.copy(os.path.join(IMGROOT, "logo", CD["ig"] + ".jpg"), os.path.join(out, "img", "logo.jpg"))
-    open(os.path.join(out, "links.html"), "w", encoding="utf-8").write(links)
+    os.makedirs(os.path.join(out, "links"), exist_ok=True)
+    open(os.path.join(out, "links", "index.html"), "w", encoding="utf-8").write(links)
     return out, nome, nk, H
 
 if __name__ == "__main__":
