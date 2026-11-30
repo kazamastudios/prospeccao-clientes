@@ -8,7 +8,7 @@ O gerar_premium.py chama montar(pasta) para os nichos com hora marcada.
 """
 import html, json, os, re, sys
 
-NICHOS_AGENDA = {"barber", "nail", "estetica", "pet"}
+NICHOS_AGENDA = {"barber", "nail", "estetica", "pet", "vet"}
 
 CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>'
 

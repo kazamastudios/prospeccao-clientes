@@ -879,5 +879,298 @@
    "Beleza da cabeça",
    "aos pés"
   ]
+ },
+ "88646168": {
+  "ig": "bichosecompanhia_",
+  "logo": true,
+  "hero": "g:7",
+  "gal": [
+   "g:0",
+   "g:8",
+   "g:9"
+  ],
+  "note": "Preços e horários pelo WhatsApp.",
+  "cards": [
+   [
+    "Banho e tosa",
+    "Seu pet cheiroso e bem cuidado.",
+    "",
+    "g:4"
+   ],
+   [
+    "Atendimento veterinário",
+    "Cuidado com a saúde do seu pet.",
+    "",
+    "g:1"
+   ],
+   [
+    "Rações",
+    "Das marcas que o seu pet já conhece.",
+    "",
+    "g:5"
+   ],
+   [
+    "Acessórios e brinquedos",
+    "Toda semana chega novidade.",
+    "",
+    "g:2"
+   ],
+   [
+    "Entrega",
+    "Pediu, a gente leva.",
+    "",
+    "g:3"
+   ],
+   [
+    "Tudo pro seu animal",
+    "Cães, gatos, pássaros e mais.",
+    "",
+    "g:6"
+   ]
+  ]
+ },
+ "88373097": {
+  "ig": "portellasbarbearia",
+  "logo": true,
+  "hero": "g:2",
+  "gal": [
+   "g:0",
+   "g:3",
+   "g:7"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Corte masculino",
+    "Máquina, tesoura ou degradê, do seu jeito.",
+    "",
+    "g:6"
+   ],
+   [
+    "Barboterapia",
+    "Toalha quente e cuidado completo com a barba.",
+    "",
+    "g:1"
+   ],
+   [
+    "Corte + barba",
+    "O combo pra sair renovado.",
+    "",
+    "g:5"
+   ],
+   [
+    "Corte kids",
+    "Paciência e cuidado com os pequenos.",
+    "",
+    "g:9"
+   ],
+   [
+    "Produtos",
+    "Pomadas e produtos pra manter o visual.",
+    "",
+    "g:4"
+   ],
+   [
+    "O espaço",
+    "Sofá, TV e aquele papo bom enquanto espera.",
+    "",
+    "g:8"
+   ]
+  ]
+ },
+ "97366260": {
+  "ig": "amavel.pet",
+  "logo": true,
+  "hero": "g:2",
+  "gal": [
+   "g:0",
+   "g:4",
+   "g:7"
+  ],
+  "note": "Preços e horários pelo WhatsApp.",
+  "cards": [
+   [
+    "Banho",
+    "Com carinho e o produto certo pra cada pelagem.",
+    "",
+    "g:1"
+   ],
+   [
+    "Tosa",
+    "Com amor e atenção, do jeitinho que você pediu.",
+    "",
+    "g:2"
+   ],
+   [
+    "Gatos",
+    "Banho e tosa também pros felinos.",
+    "",
+    "g:6"
+   ],
+   [
+    "Táxi pet",
+    "A gente busca e leva o seu pet.",
+    "",
+    "g:9"
+   ],
+   [
+    "Secagem e carding",
+    "Pelagem macia e sem nós.",
+    "",
+    "g:3"
+   ],
+   [
+    "Lacinho e perfume",
+    "Volta pra casa cheiroso e arrumado.",
+    "",
+    "g:8"
+   ]
+  ]
+ },
+ "97929651": {
+  "ig": "estacao.espaciau",
+  "logo": true,
+  "hero": "g:2",
+  "gal": [
+   "g:0",
+   "g:3",
+   "g:6"
+  ],
+  "note": "Preços e horários pelo WhatsApp.",
+  "svc_title": [
+   "O pet spa",
+   "da galáxia"
+  ],
+  "cards": [
+   [
+    "Banho",
+    "Banho caprichado, do focinho ao rabo.",
+    "",
+    "g:4"
+   ],
+   [
+    "Tosa",
+    "Tosa higiênica, na máquina ou na tesoura.",
+    "",
+    "g:7"
+   ],
+   [
+    "Pet spa",
+    "Hidratação e cuidados de spa.",
+    "",
+    "g:9"
+   ],
+   [
+    "Cabine espacial",
+    "Saiu do banho? Tem foto na nossa cabine.",
+    "",
+    "g:5"
+   ],
+   [
+    "Veterinária",
+    "Atendimento veterinário no mesmo lugar.",
+    "",
+    "g:8"
+   ],
+   [
+    "Produtos",
+    "Acessórios e produtos pro seu pet.",
+    "",
+    "g:1"
+   ]
+  ]
+ },
+ "86121936": {
+  "ig": "versumstudiobarber",
+  "logo": true,
+  "hero": "g:2",
+  "gal": [
+   "g:6",
+   "g:7",
+   "g:8",
+   "g:4"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Corte masculino",
+    "Degradê, tesoura ou máquina, do seu jeito.",
+    "",
+    "g:1"
+   ],
+   [
+    "Freestyle e cor",
+    "Desenho, coloração e pigmentação.",
+    "",
+    "g:3"
+   ],
+   [
+    "Barba",
+    "Toalha quente, navalha e acabamento.",
+    "",
+    "g:0"
+   ],
+   [
+    "Corte + barba",
+    "O combo pra sair na sua melhor versão.",
+    "",
+    "g:9"
+   ],
+   [
+    "O espaço",
+    "Decoração old style, TV e papo bom.",
+    "",
+    "g:5"
+   ]
+  ]
+ },
+ "91015013": {
+  "ig": "nyu.pet",
+  "logo": true,
+  "hero": "g:0",
+  "gal": [
+   "g:4",
+   "g:5",
+   "g:2"
+  ],
+  "note": "Valores e agendamentos pelo WhatsApp.",
+  "cards": [
+   [
+    "Consultas",
+    "Atendimento veterinário das 8h às 22h.",
+    "",
+    "g:6"
+   ],
+   [
+    "Vacinação",
+    "Vacinas em dia pra cães e gatos.",
+    "",
+    "g:3"
+   ],
+   [
+    "Cirurgias e exames",
+    "Castração, cirurgias e exames.",
+    "",
+    "g:9"
+   ],
+   [
+    "Internamento 24h",
+    "Seu pet acompanhado dia e noite.",
+    "",
+    "g:8"
+   ],
+   [
+    "Banho e tosa",
+    "De segunda a sábado.",
+    "",
+    "g:1"
+   ],
+   [
+    "Pet shop e táxi dog",
+    "Rações, acessórios e busca do seu pet.",
+    "",
+    "g:7"
+   ]
+  ]
  }
 }

@@ -203,7 +203,25 @@ NICHOS = {
    msg="Oi! Vim pelo site e queria agendar banho e tosa.", msg_svc="Oi! Vim pelo site e queria agendar: {s}.",
    brand_icon="paw", links_svc=("Serviços e valores", "Banho, tosa, pacotes e mais"), links_main_sub="Agende pelo WhatsApp",
    links_cta="Agendar banho e tosa"),
+ "vet": dict(
+   label="Clínica veterinária", schema="VeterinaryCare",
+   theme=dict(BG="#f7f3fb", BG2="#ece4f6", FG="#1f1830", DIM="#6f6782", AC="#6d3fc7", AC2="#f5c518", ONAC="#ffffff", GRAIN=".05"),
+   fonts=("Bricolage Grotesque", "wght@400;500;600;700;800", "Fraunces", "ital,wght@0,500;1,500", 800),
+   fx="dots",
+   hero=("Seu pet bem cuidado", "com consulta, vacina e exame perto de casa e preço justo."),
+   manifesto="Pet é família. Aqui ele é atendido com <em>carinho e preço justo</em>, da vacina à cirurgia, e o tutor sai sabendo de tudo.",
+   marquee=["Consultas", "vacinas", "Exames", "cirurgias", "Banho", "tosa", "Internamento", "carinho"],
+   svc_title=("Saúde e", "cuidado"), svc_lead="Toque no serviço e fale com a clínica no WhatsApp com ele escolhido.",
+   services=[("Consultas", "Clínico geral para cães e gatos."), ("Vacinação", "Vacinas em dia."), ("Exames", "Sangue, imagem e mais."),
+             ("Cirurgias", "Castração e outras cirurgias."), ("Internamento", "Acompanhamento do seu pet."), ("Banho e tosa", "Higiene e bem-estar.")],
+   price_note="Valores pelo WhatsApp.",
+   gal=[("heart", "Cuidado de verdade."), ("paw", "Consultas"), ("dog", "Cães"), ("bone", "Pet shop"), ("heart", "Carinho")],
+   cta="Agendar consulta", cta_short="Agendar", verb="agendar", final=("Seu pet", "agradece"),
+   msg="Olá! Vim pelo site e queria agendar uma consulta.", msg_svc="Olá! Vim pelo site e queria saber sobre: {s}.",
+   brand_icon="heart", links_svc=("Serviços", "Consultas, vacinas, exames e banho"), links_main_sub="Fale com a clínica no WhatsApp",
+   links_cta="Agendar consulta"),
 }
+
 
 FX = {
  "stripes": ".hero .fx::before{content:'';position:absolute;right:-8vw;top:-10vh;width:46vw;max-width:620px;height:130%;opacity:.13;background:repeating-linear-gradient(-28deg,var(--ox) 0 34px,var(--bone) 34px 68px,#1f3a6b 68px 102px,var(--bone) 102px 136px);-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);animation:pole 14s linear infinite}",
@@ -245,6 +263,12 @@ NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
  "86212226": ("pet", "Pet Shop SM Rações", "SM", "Rações"),
  "98085327": ("nail", "Angelica Braga Nail Design", "Angelica", "Braga"),
  "89228420": ("nail", "Esmalteria Maria Bonett", "Maria", "Bonett"),
+ "88646168": ("pet", "Bichos e Companhia", "Bichos", "e Companhia"),
+ "88373097": ("barber", "Portella's Barbearia", "Portella's", "Barbearia"),
+ "97366260": ("pet", "Amável Pet", "Amável", "Pet"),
+ "97929651": ("pet", "Estação Espaciau", "Estação", "Espaciau"),
+ "86121936": ("barber", "Versum Studio Barber", "Versum", "Studio"),
+ "91015013": ("vet", "Nyupet Clínica Veterinária", "Nyu", "Pet"),
 }
 
 # página de links: lista de unidades (quando há mais de uma)
@@ -322,7 +346,7 @@ def endereco(addr):
     return rua, " · ".join(extra), bairro, cep, addr, cidade, uf
 
 def slug(s):
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    s = unicodedata.normalize("NFKD", s.replace("'", "").replace("’", "")).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 def hexrgb(h):

@@ -1,0 +1,92 @@
+[
+ {
+  "phone_number": "+55 85 98864-6168",
+  "address": "R. 50, 21 - Prefeito José Walter, Fortaleza - CE, 60750-640, Brazil",
+  "rating": 4.7,
+  "rating_count": 970,
+  "weekday_hours": [
+   "Monday: 7:30 AM – 6:00 PM",
+   "Tuesday: 7:30 AM – 6:00 PM",
+   "Wednesday: 7:30 AM – 6:00 PM",
+   "Thursday: 7:30 AM – 6:00 PM",
+   "Friday: 7:30 AM – 6:00 PM",
+   "Saturday: 7:30 AM – 4:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 85 98837-3097",
+  "address": "R. Prof. Costa Mendes, 551 - Bom Futuro, Fortaleza - CE, 60416-200, Brazil",
+  "rating": 5.0,
+  "rating_count": 380,
+  "weekday_hours": [
+   "Monday: 9:00 AM – 7:00 PM",
+   "Tuesday: 9:00 AM – 7:00 PM",
+   "Wednesday: 9:00 AM – 7:00 PM",
+   "Thursday: 9:00 AM – 7:00 PM",
+   "Friday: 9:00 AM – 7:00 PM",
+   "Saturday: 9:00 AM – 5:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 85 99736-6260",
+  "address": "R. Cel. Jucá, 1310 - Aldeota, Fortaleza - CE, 60170-288, Brazil",
+  "rating": 5.0,
+  "rating_count": 117,
+  "weekday_hours": [
+   "Monday: 8:00 AM – 5:00 PM",
+   "Tuesday: 8:00 AM – 5:00 PM",
+   "Wednesday: 8:00 AM – 1:00 PM",
+   "Thursday: 8:00 AM – 5:00 PM",
+   "Friday: 8:00 AM – 5:00 PM",
+   "Saturday: 8:00 AM – 4:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 85 99792-9651",
+  "address": "R. Sátiro Dias, 211 - Montese, Fortaleza - CE, 60420-430, Brazil",
+  "rating": 5.0,
+  "rating_count": 144,
+  "weekday_hours": [
+   "Monday: 8:00 AM – 5:00 PM",
+   "Tuesday: 8:00 AM – 5:00 PM",
+   "Wednesday: 8:00 AM – 5:00 PM",
+   "Thursday: 8:00 AM – 5:00 PM",
+   "Friday: 8:00 AM – 5:00 PM",
+   "Saturday: 8:00 AM – 12:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 85 98612-1936",
+  "address": "Av. Farias Brito, 120 - Meireles, Fortaleza - CE, 60160-240, Brazil",
+  "rating": 5.0,
+  "rating_count": 511,
+  "weekday_hours": [
+   "Monday: 9:30 AM – 7:15 PM",
+   "Tuesday: 9:30 AM – 7:15 PM",
+   "Wednesday: 9:30 AM – 7:15 PM",
+   "Thursday: 9:30 AM – 7:15 PM",
+   "Friday: 9:30 AM – 7:15 PM",
+   "Saturday: 9:30 AM – 6:30 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 85 99101-5013",
+  "address": "R. Valparaíso, 825 - Jangurussu, Fortaleza - CE, 60870-440, Brazil",
+  "rating": 4.6,
+  "rating_count": 281,
+  "weekday_hours": [
+   "Monday: 8:00 AM – 10:00 PM",
+   "Tuesday: 8:00 AM – 10:00 PM",
+   "Wednesday: 8:00 AM – 10:00 PM",
+   "Thursday: 8:00 AM – 10:00 PM",
+   "Friday: 8:00 AM – 10:00 PM",
+   "Saturday: 8:00 AM – 10:00 PM",
+   "Sunday: Closed"
+  ]
+ }
+]
