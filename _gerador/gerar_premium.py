@@ -2,6 +2,8 @@
 Uso: python3 gerar_premium.py places.json saida/ [digitos8,digitos8,...]
 """
 import json, re, sys, os, html, urllib.parse, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import horario as HZ
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE_CSS = open(os.path.join(AQUI, "base.css"), encoding="utf-8").read()
@@ -521,6 +523,7 @@ def gerar(p, pasta):
         lis = (f'<li><div class="uni solo on"><b>{E(rua_full)}</b><small>{E(bairro)} · {E(cidade)} – {uf}{' · ' + cep if cep else ''}<br>WhatsApp {E(tel_fmt)}</small>'
                f'<span class="acts"><a href="{E(maps)}" target="_blank" rel="noopener">Como chegar &#8599;</a><a href="tel:+{dig}">Ligar</a></span></div></li>')
         q0, uni_js = nome + ", " + addr_full, ""
+    secao_horario = HZ.secao(H, tel_fmt, E(wa), WA_SVG, E(N["cta"]), f"tel:+{dig}")
     desc = f"{nome}: {N['label'].lower()} em {bairro}, {cidade}. Nota {nota} com {aval_s} avaliações no Google. {N['cta']} pelo WhatsApp."
 
     index = f"""<!DOCTYPE html>
@@ -537,7 +540,7 @@ def gerar(p, pasta):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
 <script type="application/ld+json">{schema}</script>
-<style>{css}{mega_css}{MAPA_CSS}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
+<style>{css}{mega_css}{MAPA_CSS}{HZ.CSS}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
 </head>
 <body>
 <div class="pre" aria-hidden="true"><span>{E((ca + ' ' + cb).strip())}</span></div>
@@ -608,22 +611,7 @@ def gerar(p, pasta):
   <div class="mapa rv" id="mapa"><ul class="unis">{lis}</ul><div class="frame-map"><iframe id="mapframe" src="{E(_emb(q0))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de {E(nome)}" allowfullscreen></iframe></div></div>{uni_js}
 </section>
 
-<section id="horario">
-  <div class="label">06 <b>Horário</b></div>
-  <div class="visit">
-    <div>
-      <div class="status" id="status"><i></i><span>Verificando horário…</span></div>
-      <ul class="hours" id="hours">{rows}</ul>
-    </div>
-    <div class="hcta">
-      <p class="addr">Horário de <em>funcionamento</em><small>Fale com a gente pelo WhatsApp {E(tel_fmt)}</small></p>
-      <div class="cta-row">
-        <a class="btn solid" href="{E(wa)}" target="_blank" rel="noopener">{WA_SVG}{E(N['cta'])}</a>
-        <a class="btn line" href="tel:+{dig}">Ligar</a>
-      </div>
-    </div>
-  </div>
-</section>
+{secao_horario}
 
 <section class="final">
   <h2 class="rv">{E(f_a)}<br><em>{E(f_b)}</em></h2>
@@ -681,6 +669,7 @@ def gerar(p, pasta):
   setTimeout(function(){{document.body.classList.add('ready')}},2500);
 }})();
 </script>
+{HZ.JS}
 </body>
 </html>"""
 
