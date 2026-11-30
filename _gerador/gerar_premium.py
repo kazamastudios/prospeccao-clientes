@@ -269,6 +269,11 @@ NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
  "97929651": ("pet", "Estação Espaciau", "Estação", "Espaciau"),
  "86121936": ("barber", "Versum Studio Barber", "Versum", "Studio"),
  "91015013": ("vet", "Nyupet Clínica Veterinária", "Nyu", "Pet"),
+ "89379116": ("burger", "D20 Hamburgueria", "D20", "Hamburgueria"),
+ "96855889": ("pet", "Trihbau Petshop", "TrihbAU", ""),
+ "85987777": ("pet", "Parada Pet", "Parada", "Pet"),
+ "87731820": ("pet", "PetLândia Petshop e Hotel", "Pet", "Lândia"),
+ "85257607": ("barber", "Barber’In Barbearia", "Barber’In", "Barbearia"),
 }
 
 # página de links: lista de unidades (quando há mais de uma)

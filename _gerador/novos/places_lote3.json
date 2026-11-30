@@ -1,0 +1,77 @@
+[
+ {
+  "phone_number": "+55 85 98937-9116",
+  "address": "R. Maria Fernandes de Sousa, 58 - Guaribas, Eusébio - CE, 61769-500, Brazil",
+  "rating": 4.9,
+  "rating_count": 196,
+  "weekday_hours": [
+   "Monday: 6:00 PM – 10:00 PM",
+   "Tuesday: Closed",
+   "Wednesday: 6:00 PM – 10:00 PM",
+   "Thursday: 6:00 PM – 10:00 PM",
+   "Friday: 6:00 PM – 11:00 PM",
+   "Saturday: 6:00 PM – 11:00 PM",
+   "Sunday: 6:00 PM – 10:00 PM"
+  ]
+ },
+ {
+  "phone_number": "+55 85 99685-5889",
+  "address": "R. Conrado Cabral, 664 - São Gerardo, Fortaleza - CE, 60325-440, Brazil",
+  "rating": 4.9,
+  "rating_count": 116,
+  "weekday_hours": [
+   "Monday: 8:30 AM – 6:00 PM",
+   "Tuesday: 8:30 AM – 6:00 PM",
+   "Wednesday: 8:30 AM – 12:00 PM",
+   "Thursday: 8:30 AM – 6:00 PM",
+   "Friday: 8:30 AM – 6:00 PM",
+   "Saturday: 8:00 AM – 4:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 85 98598-7777",
+  "address": "Av. Pres. Castelo Branco, 2110 - Jacarecanga, Fortaleza - CE, 60311-056, Brazil",
+  "rating": 4.8,
+  "rating_count": 134,
+  "weekday_hours": [
+   "Monday: 8:00 AM – 6:30 PM",
+   "Tuesday: 8:00 AM – 6:30 PM",
+   "Wednesday: 8:00 AM – 6:30 PM",
+   "Thursday: 8:00 AM – 6:30 PM",
+   "Friday: 8:00 AM – 6:30 PM",
+   "Saturday: 8:00 AM – 5:00 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 85 98773-1820",
+  "address": "R. Sátiro Dias, 470 - Montese, Fortaleza - CE, 60420-775, Brazil",
+  "rating": 4.7,
+  "rating_count": 217,
+  "weekday_hours": [
+   "Monday: 8:00 AM – 12:30 PM, 1:30 – 5:30 PM",
+   "Tuesday: 8:00 AM – 12:30 PM, 1:30 – 5:30 PM",
+   "Wednesday: 8:00 AM – 12:30 PM, 1:30 – 5:30 PM",
+   "Thursday: 8:00 AM – 12:30 PM, 1:30 – 5:30 PM",
+   "Friday: 8:00 AM – 12:30 PM, 1:30 – 5:30 PM",
+   "Saturday: 7:30 AM – 12:30 PM",
+   "Sunday: Closed"
+  ]
+ },
+ {
+  "phone_number": "+55 85 98525-7607",
+  "address": "Av. Rui Barbosa, 780, Lj 13 - Meireles, Fortaleza - CE, 60115-220, Brazil",
+  "rating": 5.0,
+  "rating_count": 300,
+  "weekday_hours": [
+   "Monday: 9:00 AM – 7:00 PM",
+   "Tuesday: 9:00 AM – 7:00 PM",
+   "Wednesday: 9:00 AM – 7:00 PM",
+   "Thursday: 9:00 AM – 7:00 PM",
+   "Friday: 9:00 AM – 7:00 PM",
+   "Saturday: 9:00 AM – 7:00 PM",
+   "Sunday: Closed"
+  ]
+ }
+]

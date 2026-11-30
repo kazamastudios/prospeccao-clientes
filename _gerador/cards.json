@@ -1172,5 +1172,261 @@
     "g:7"
    ]
   ]
+ },
+ "89379116": {
+  "ig": "d20burger",
+  "logo": true,
+  "hero": "g:0",
+  "gal": [
+   "g:4",
+   "g:6",
+   "g:9"
+  ],
+  "note": "Cardápio ilustrativo. Preços e promoções pelo WhatsApp.",
+  "cards": [
+   [
+    "Burger artesanal",
+    "Pão macio, carne suculenta e queijo derretendo.",
+    "",
+    "g:2"
+   ],
+   [
+    "Burger com fritas",
+    "Acompanha batata crinkle crocante.",
+    "",
+    "g:3"
+   ],
+   [
+    "Porções",
+    "Onion rings, iscas e os molhos da casa.",
+    "",
+    "g:5"
+   ],
+   [
+    "Combos e promoções",
+    "Dupla de Dois, Soma de 7 e outras da semana.",
+    "",
+    "g:7"
+   ],
+   [
+    "A taverna",
+    "Espaço ao ar livre pra comer com a galera.",
+    "",
+    "g:1"
+   ],
+   [
+    "Delivery",
+    "Peça direto no WhatsApp, sem taxa de aplicativo.",
+    "",
+    "g:8"
+   ]
+  ]
+ },
+ "96855889": {
+  "ig": "trihbaupetshop",
+  "logo": true,
+  "hero": "g:3",
+  "gal": [
+   "g:0",
+   "g:2"
+  ],
+  "note": "Preços e horários pelo WhatsApp.",
+  "cards": [
+   [
+    "Banho premium",
+    "Pra pets exigentes e tutores que querem o melhor.",
+    "",
+    "g:4"
+   ],
+   [
+    "Tosa",
+    "Na máquina ou na tesoura, do jeitinho que você pediu.",
+    "",
+    "g:8"
+   ],
+   [
+    "Cuidados especiais",
+    "Tratamentos pra pele e pelagem.",
+    "",
+    "g:1"
+   ],
+   [
+    "Produtos",
+    "Petiscos, caminhas e acessórios.",
+    "",
+    "g:5"
+   ],
+   [
+    "Lacinho e perfume",
+    "Volta pra casa arrumado e cheiroso.",
+    "",
+    "g:9"
+   ],
+   [
+    "Grupo VIP",
+    "Promoções e horários em primeira mão.",
+    "",
+    "g:7"
+   ]
+  ]
+ },
+ "85987777": {
+  "ig": "paradapetfortaleza",
+  "logo": true,
+  "hero": "g:0",
+  "gal": [
+   "g:8",
+   "g:5",
+   "g:6"
+  ],
+  "note": "Preços e horários pelo WhatsApp.",
+  "cards": [
+   [
+    "Banho e tosa",
+    "Seu pet cheiroso e bem cuidado.",
+    "",
+    "g:2"
+   ],
+   [
+    "Rações",
+    "Das marcas que o seu pet já conhece.",
+    "",
+    "g:7"
+   ],
+   [
+    "Farmácia pet",
+    "Remédios, antipulgas e vitaminas.",
+    "",
+    "g:1"
+   ],
+   [
+    "Táxi dog",
+    "A gente busca e leva o seu pet.",
+    "",
+    "g:9"
+   ],
+   [
+    "Delivery",
+    "Pediu, a gente leva na sua casa.",
+    "",
+    "g:3"
+   ],
+   [
+    "Acessórios",
+    "Gaiolas, caminhas, brinquedos e mais.",
+    "",
+    "g:4"
+   ]
+  ],
+  "unidades": [
+   {
+    "nome": "Unidade Jacarecanga",
+    "endereco": "Av. Pres. Castelo Branco, 2110 - Jacarecanga, Fortaleza - CE, 60311-056",
+    "q": "Parada Pet, Av. Pres. Castelo Branco, 2110 - Jacarecanga, Fortaleza - CE"
+   },
+   {
+    "nome": "Unidade Meireles",
+    "endereco": "Av. da Abolição, 2950, Lj 05 - Meireles, Fortaleza - CE",
+    "q": "Parada Pet, Av. da Abolição, 2950 - Meireles, Fortaleza - CE"
+   }
+  ]
+ },
+ "87731820": {
+  "ig": "petlandiamontese",
+  "logo": true,
+  "hero": "g:0",
+  "gal": [
+   "g:5",
+   "g:1",
+   "g:9"
+  ],
+  "note": "Preços e horários pelo WhatsApp.",
+  "cards": [
+   [
+    "Banho e tosa",
+    "Seu pet cheiroso, macio e feliz.",
+    "",
+    "g:4"
+   ],
+   [
+    "Hotel pet",
+    "Hotel canino e de felinos, com carinho.",
+    "",
+    "g:2"
+   ],
+   [
+    "Day care",
+    "Seu pet se diverte enquanto você trabalha.",
+    "",
+    "g:3"
+   ],
+   [
+    "Clínica",
+    "Consultas e cuidado com a saúde.",
+    "",
+    "g:8"
+   ],
+   [
+    "Farmácia e rações",
+    "Tudo pro dia a dia do seu pet.",
+    "",
+    "g:6"
+   ],
+   [
+    "Cromoterapia",
+    "Banho com cores pra relaxar.",
+    "",
+    "g:7"
+   ]
+  ]
+ },
+ "85257607": {
+  "ig": "barber.in_barbearia",
+  "logo": true,
+  "hero": "g:3",
+  "gal": [
+   "g:0",
+   "g:1",
+   "g:6"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Cortes",
+    "Do clássico ao moderno, com acabamento impecável.",
+    "",
+    "g:5"
+   ],
+   [
+    "Cabelo e barba",
+    "O combo completo pra sair renovado.",
+    "",
+    "g:2"
+   ],
+   [
+    "Barboterapia",
+    "Toalha quente e cuidado completo com a barba.",
+    "",
+    "g:8"
+   ],
+   [
+    "Kids",
+    "Corte com paciência pros pequenos.",
+    "",
+    "g:4"
+   ],
+   [
+    "Hidratações",
+    "Cabelo e barba tratados de verdade.",
+    "",
+    "g:7"
+   ],
+   [
+    "Café’zin",
+    "Um café enquanto você espera.",
+    "",
+    "g:9"
+   ]
+  ]
  }
 }
