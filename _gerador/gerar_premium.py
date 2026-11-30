@@ -514,7 +514,7 @@ def gerar(p, pasta):
 </head>
 <body>
 <div class="pre" aria-hidden="true"><span>{E((ca + ' ' + cb).strip())}</span></div>
-<div class="ribbon">Modelo de demonstração feito pela Kazama Digital · {"fotos do Instagram e Google do negócio" if CD else "fotos do Google Maps" if FOTOS else "fotos ilustrativas"}</div>
+<div class="ribbon">Modelo de demonstração feito pela Kazama Studios · {"fotos do Instagram e Google do negócio" if CD else "fotos do Google Maps" if FOTOS else "fotos ilustrativas"}</div>
 
 <nav class="top">
   <a class="brand" href="#">{brand}{E((ca + ' ' + cb).strip())}</a>
@@ -693,7 +693,7 @@ def gerar(p, pasta):
 <style>{lcss}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
 </head>
 <body>
-<div class="ribbon">Modelo de demonstração · Kazama Digital</div>
+<div class="ribbon">Modelo de demonstração · Kazama Studios</div>
 <main>
   <div class="avatar"><div style="position:relative;overflow:hidden">{avatar}<span style="position:absolute;inset:0">{avatar_img}</span></div></div>
   <h1>{E(ca)}{(" <em>" + E(cb) + "</em>") if cb else ""}</h1>

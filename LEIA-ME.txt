@@ -1,4 +1,4 @@
-Demos premium Kazama Digital - Fortaleza (v3: logos, fotos e cardápio)
+Demos premium Kazama Studios - Fortaleza (v3: logos, fotos e cardápio)
 12 negócios sem site próprio. Cada pasta: index.html (site) + links/index.html (página de links) + img/.
 
 PUBLICAÇÃO: um site só, com todas as demos (Cloudflare Pages, plano grátis, projeto kazama-sites)

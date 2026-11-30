@@ -18,7 +18,7 @@ PAGINA = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Kazama Digital · Demonstrações</title>
+<title>Kazama Studios · Demonstrações</title>
 <style>
 :root{--bg:#f6f4ef;--fg:#1c1b19;--dim:#6d6a63}
 @media(prefers-color-scheme:dark){:root{--bg:#121110;--fg:#efece6;--dim:#9a968e}}
@@ -30,7 +30,7 @@ p{color:var(--dim);margin-top:12px;max-width:34ch}
 </head>
 <body>
 <main>
-<h1>Kazama Digital</h1>
+<h1>Kazama Studios</h1>
 <p>{texto}</p>
 </main>
 </body>
