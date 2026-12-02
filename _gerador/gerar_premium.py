@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import horario as HZ
 import agenda as AG
 import trocar_secao_insta as TS
+import depoimentos as DP
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE_CSS = open(os.path.join(AQUI, "base.css"), encoding="utf-8").read()
@@ -530,6 +531,7 @@ def gerar(p, pasta):
     brand = svg(N["brand_icon"], 5).replace('stroke-width="5"', f'stroke="{T["AC"]}" stroke-width="6"')
     if CD and CD.get("logo"): brand = '<img src="img/logo.jpg" alt="" class="lg">'
     tem_agenda = nk in AG.NICHOS_AGENDA and (CD or {}).get("agenda", True)
+    mural = DP.mural(DP.carregar().get(key), E(maps))  # depoimentos.json; vazio = sem mural
     secao_como = TS.secao_como(nk, E(wa), WA_SVG, E(N["cta"]), tem_agenda)
     h_a, h_b = N["hero"]; f_a, f_b = N["final"]; st_a, st_b = (CD or {}).get("svc_title") or N["svc_title"]
     # mapa (Google Maps embutido, sem chave de API). Várias lojas: "unidades" no cards.json,
@@ -590,7 +592,7 @@ def gerar(p, pasta):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
 <script type="application/ld+json">{schema}</script>
-<style>{css}{mega_css}{MAPA_CSS}{HZ.CSS}{TS.COMO_CSS}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
+<style>{css}{mega_css}{MAPA_CSS}{HZ.CSS}{TS.COMO_CSS}{DP.MURAL_CSS if mural else ''}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
 </head>
 <body>
 <div class="pre" aria-hidden="true"><span>{E((ca + ' ' + cb).strip())}</span></div>
@@ -645,7 +647,7 @@ def gerar(p, pasta):
     <div class="stat rv"><b data-count="{aval}">0</b><span>Avaliações de clientes</span></div>
     {stat3}
   </div>
-  {TS.link_avaliacoes(E(maps))}
+  {mural + chr(10) + '  ' if mural else ''}{TS.link_avaliacoes(E(maps))}
 </section>
 
 {secao_como}
