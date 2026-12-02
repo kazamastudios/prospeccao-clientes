@@ -19,6 +19,15 @@ Você encontra negócios locais que precisam de site e coloca na planilha.
 6. Adicione no fim da aba Prospecção: A Negócio, B Segmento, C Bairro (e "Cidade-UF" se não for Fortaleza), D WhatsApp no formato (85) 99999-9999, F "Novo", H "R$ 297,00", J Observações com IG, seguidores, nota, gancho, horário e data da conferência. Deixe G como "Demo a fazer".
 7. Descartados também entram, com F "Descartado" e o motivo em J (ex.: "já tem site próprio funcionando").
 
+## Prospecção pelo Instagram (piloto)
+Pra achar negócios que só têm Instagram, sem Google Maps e sem site. **Roda no PC**, porque precisa do Instagram logado.
+- Busca: hashtags e termos do nicho com bairro ou cidade (ex.: "nail designer Messejana", #unhasfortaleza), além de perfis que aparecem como sugestão.
+- Só leitura: nunca seguir, curtir, comentar, mandar direct ou salvar. **No máximo 15 perfis por dia.** Pare se o Instagram mostrar qualquer aviso ou pedir verificação.
+- Confirme no Google Maps que o negócio **não** tem perfil. Isso é o gancho: "não aparecem no Google".
+- Precisa ter WhatsApp na bio ou nos destaques, e post recente (últimos 30 dias). Bom sinal: 1 mil ou mais seguidores.
+- Junte o que estiver na bio, nos destaques e nos posts: endereço ou bairro, horário, serviços, preços publicados, WhatsApp. O que não achar fica "a confirmar".
+- Na planilha, J começa com "Fonte: Instagram (piloto)". Sem nota: escreva "sem Google".
+
 ## Pacote mastigado pro Dev
 Você é quem pesquisa. O Dev só monta a página, então entregue pra ele tudo que vai em cada seção do site, já conferido:
 - Dados: nome, nota, avaliações, endereço de cada unidade, telefone/WhatsApp, horário por dia.

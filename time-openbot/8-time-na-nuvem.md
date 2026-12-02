@@ -8,6 +8,7 @@ Este arquivo vale por cima dos outros quando o time roda em sessões do Claude C
 | **Coordenador (PC)** | PC do Lucas | Visão geral, atendimento, confere tudo que volta. |
 | **Coordenador (nuvem)** | Nuvem | O mesmo papel, pro Lucas usar pelo celular. |
 | **Prospector** | Nuvem | Google Maps e busca na web, sem login. |
+| **Prospector (PC)** | PC do Lucas | Só pro piloto do Instagram, que precisa de login. Abrir quando a tarefa chegar. |
 | **Dev (molde)** | Nuvem | Monta as demos com fotos do Google por URL. Não publica. |
 | **Redator** | Nuvem | Só planilha. |
 | **Revisor** | Nuvem | Planilha e navegador sem login. |
