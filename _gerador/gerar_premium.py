@@ -235,6 +235,7 @@ FX = {
 
 # ---------------------------------------------------------------- negócios
 NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
+ "96053527": ("estetica", "Studio AF Sobrancelhas & Cílios", "Studio", "AF"),
  "98729111": ("nail", "Jackpink Unhas e Estética", "Jack", "pink"),
  "92388483": ("nail", "Emanuelle Oliveira Studio", "Emanuelle", "Oliveira"),
  "21894634": ("nail", "Studio Rainha Montese", "Studio", "Rainha"),
