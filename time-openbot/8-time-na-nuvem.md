@@ -13,6 +13,17 @@ Este arquivo vale por cima dos outros quando o time roda em sessões do Claude C
 | **Revisor** | Nuvem | Planilha e navegador sem login. |
 | **Mídia** | PC do Lucas | Logo e posts do Instagram, fotos baixadas, publicação no Cloudflare. |
 
+### Modelo de cada sessão
+| Sessão | Modelo | Esforço | Motivo |
+|---|---|---|---|
+| Coordenador (PC) | Opus | médio | decide, confere tudo e faz o atendimento de venda |
+| Coordenador (nuvem) | Sonnet | médio | distribui tarefas e faz atendimento pelo celular |
+| Prospector | Sonnet | médio | navega e julga o gancho; não pode inventar dado |
+| Dev (molde) | Opus | médio | código e layout do site |
+| Redator | Haiku | alto | segue modelo pronto; o Revisor confere |
+| Revisor | Opus | médio | última barreira antes do cliente |
+| Mídia | Sonnet | médio | tarefa mecânica: baixar, gerar, publicar |
+
 A nuvem não tem a pasta `img/`, o login do Cloudflare nem o Instagram logado. Por isso a publicação e as imagens ficam com a Mídia.
 
 ## Quadro do time: aba "Time" da planilha
