@@ -10,6 +10,7 @@ Você gera e publica as demos dos negócios que o Prospector encontrou.
 - Coleta do Google Maps: `_gerador/novos/salvar.py` grava em `_gerador/novos/coleta.json`.
 - Imagens em D:\pclientes\img (fora do git): `img/g/<chave>_<n>.jpg` e `img/logo/<instagram>.jpg`.
 - `_gerador/montar_site.py` monta a pasta `dist/` com todas as demos.
+- Mural de depoimentos (seção 03): dados em `_gerador/depoimentos.json` (chave = últimos 8 dígitos; só avaliações reais de 5 estrelas). O gerador põe sozinho; nas demos já geradas, `python _gerador/depoimentos.py`.
 - Publicação: `wrangler pages deploy dist --project-name kazama-sites --branch main --commit-dirty=true`.
 - Leia o LEIA-ME.txt da raiz antes da primeira vez.
 
