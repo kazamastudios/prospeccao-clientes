@@ -204,6 +204,24 @@ NICHOS = {
    msg="Oi! Vim pelo site e queria agendar banho e tosa.", msg_svc="Oi! Vim pelo site e queria agendar: {s}.",
    brand_icon="paw", links_svc=("Serviços e valores", "Banho, tosa, pacotes e mais"), links_main_sub="Agende pelo WhatsApp",
    links_cta="Agendar banho e tosa"),
+ "petloja": dict(  # pet shop só loja + entrega (sem banho e tosa)
+   label="Loja pet", schema="PetStore",
+   theme=dict(BG="#fbf6ec", BG2="#f2ead9", FG="#1f2a22", DIM="#6f7a70", AC="#2f7d4f", AC2="#f2a541", ONAC="#fbf6ec", GRAIN=".05"),
+   fonts=("Bricolage Grotesque", "wght@400;500;600;700;800", "Fraunces", "ital,wght@0,500;1,500", 800),
+   fx="dots",
+   hero=("Ração, petisco e acessório", "pedidos pelo WhatsApp e entregues na sua casa."),
+   manifesto="Seu pet é da família, e a comida dele não pode faltar. Rações, petiscos e acessórios com <em>atendimento de vizinho</em> e entrega em casa.",
+   marquee=["Rações", "petiscos", "Acessórios", "entrega", "Gatos", "cães", "Higiene", "família"],
+   svc_title=("Tudo pro", "seu pet"), svc_lead="Toque no produto e peça no WhatsApp com ele escolhido.",
+   services=[("Rações", "Para cães e gatos, de filhote a adulto."), ("Petiscos", "Variedade pro seu pet."),
+             ("Higiene", "Produtos de higiene e saúde."), ("Acessórios", "Coleiras, guias e mais."),
+             ("Entrega", "Pediu no WhatsApp, chega em casa."), ("Linha para gatos", "Rações e petiscos pros felinos.")],
+   price_note="Preços e estoque pelo WhatsApp.",
+   gal=[("dog", "Tudo pro seu pet."), ("paw", "Rações"), ("bone", "Petiscos"), ("heart", "Acessórios"), ("dog", "Entrega")],
+   cta="Pedir no WhatsApp", cta_short="Pedir", verb="pedir", final=("Bora", "pedir?"),
+   msg="Oi! Vim pelo site e queria fazer um pedido.", msg_svc="Oi! Vim pelo site e queria saber de: {s}.",
+   brand_icon="paw", links_svc=("Produtos", "Rações, petiscos e acessórios"), links_main_sub="Peça pelo WhatsApp",
+   links_cta="Pedir no WhatsApp"),
  "vet": dict(
    label="Clínica veterinária", schema="VeterinaryCare",
    theme=dict(BG="#f7f3fb", BG2="#ece4f6", FG="#1f1830", DIM="#6f6782", AC="#6d3fc7", AC2="#f5c518", ONAC="#ffffff", GRAIN=".05"),
@@ -309,7 +327,7 @@ NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
  "94681717": ("barber", "Bravo Barbearia", "Bravo", "Barbearia"),
  "88272124": ("barber", "Hollywood Barbershop", "Hollywood", "Barbershop"),
  "92264445": ("burger", "Mat's Burguer", "Mat's", "Burguer"),
- "87212189": ("pet", "JhonPet", "Jhon", "Pet"),
+ "87212189": ("petloja", "JhonPet", "Jhon", "Pet"),
  "99320051": ("pet", "Chic & Pet", "Chic &", "Pet"),
  "94091146": ("pet", "Bob the Dog", "Bob", "the Dog"),
  "88028892": ("pet", "Puro Amor Pet Shop", "Puro", "Amor"),
@@ -486,13 +504,17 @@ def gerar(p, pasta):
             hero_bg = "url('img/hero.jpg')"
         hero_photo = f'<div class="photo" style="background-image:{hero_bg}"></div>'
         cards = []
+        # "destaques" no cards.json: cards que não são serviço (unidades, ambiente, sinuca...).
+        # Não entram no agendar/ (classe "sc rv dz") e mandam a mensagem geral no WhatsApp.
+        dz = set(CD.get("destaques", []))
         for i, (t, dsc, pr, sp) in enumerate(CD["cards"]):
             uses_stock = uses_stock or sp.startswith("stock:")
-            msg = urllib.parse.quote(N["msg_svc"].replace("{s}", t))
+            msg = urllib.parse.quote(N["msg"] if t in dz else N["msg_svc"].replace("{s}", t))
             price = f'<span class="pr">{E(pr)}</span>' if pr else ""
-            cards.append(f'<a class="sc rv" href="https://wa.me/{dig}?text={msg}" target="_blank" rel="noopener"><img src="img/s{i+1}.jpg" alt="{E(t)}" loading="lazy">'
+            go = "Falar no WhatsApp" if t in dz else N["cta_short"]
+            cards.append(f'<a class="sc rv{" dz" if t in dz else ""}" href="https://wa.me/{dig}?text={msg}" target="_blank" rel="noopener"><img src="img/s{i+1}.jpg" alt="{E(t)}" loading="lazy">'
                          f'<span class="n">{i+1:02d}</span>{price}'
-                         f'<span class="b"><h3>{E(t)}</h3><p>{E(dsc)}</p><span class="go">{E(N["cta_short"])} &#8599;</span></span></a>')
+                         f'<span class="b"><h3>{E(t)}</h3><p>{E(dsc)}</p><span class="go">{E(go)} &#8599;</span></span></a>')
         svc_html = '<div class="svc2">' + "".join(cards) + "</div>"
     stat3 = (f'<div class="stat rv"><b data-count="{dias_abertos}">0</b><span>Dias por semana abertos pra você</span></div>'
              if 0 < dias_abertos < 7 else
@@ -576,7 +598,7 @@ def gerar(p, pasta):
 
 <nav class="top">
   <a class="brand" href="#">{brand}{E((ca + ' ' + cb).strip())}</a>
-  <div class="links"><a href="#servicos">{E(st_a + ' ' + st_b).capitalize() if nk in ('burger','acai') else 'Serviços'}</a><a href="#casa">A casa</a><a href="#visite">Visite</a><a href="links/">Links</a></div>
+  <div class="links"><a href="#servicos">{E(st_a + ' ' + st_b).capitalize() if nk in ('burger','acai') else 'Produtos' if nk == 'petloja' else 'Serviços'}</a><a href="#casa">A casa</a><a href="#visite">Visite</a><a href="links/">Links</a></div>
   <a class="pill" href="{E(wa)}" target="_blank" rel="noopener"><span class="dot"></span>{E(N['cta_short'])}</a>
 </nav>
 
@@ -589,7 +611,7 @@ def gerar(p, pasta):
       <p>{E(h_a)} <span>{E(h_b)}</span></p>
       <div class="cta-row">
         <a class="btn solid" href="{E(wa)}" target="_blank" rel="noopener">{WA_SVG}{E(N['cta'])}</a>
-        <a class="btn line" href="#servicos">Ver {'cardápio' if nk in ('burger','acai') else 'serviços'}</a>
+        <a class="btn line" href="#servicos">Ver {'cardápio' if nk in ('burger','acai') else 'produtos' if nk == 'petloja' else 'serviços'}</a>
       </div>
     </div>
     <div class="badge" aria-label="Nota {nota} no Google">
@@ -609,7 +631,7 @@ def gerar(p, pasta):
 
 <section id="servicos">
   <div class="svc-head">
-    <div><div class="label">02 <b>{'Cardápio' if nk in ('burger','acai') else 'Serviços'}</b></div><h2 class="rv">{E(st_a)} <em>{E(st_b)}</em></h2></div>
+    <div><div class="label">02 <b>{'Cardápio' if nk in ('burger','acai') else 'Produtos' if nk == 'petloja' else 'Serviços'}</b></div><h2 class="rv">{E(st_a)} <em>{E(st_b)}</em></h2></div>
     <p class="rv">{E(N['svc_lead'])}</p>
   </div>
   {svc_html or '<ul class="svc" id="svc"></ul>'}
@@ -645,7 +667,7 @@ def gerar(p, pasta):
 
 <footer>
   <span>© {E(nome)} · {E(cidade)} – {uf} · <a class="kz" href="https://kazamastudios.com.br/" target="_blank" rel="noopener">feito por Kazama Studios</a></span>
-  <nav><a href="links/">Todos os links</a><a href="#servicos">{'Cardápio' if nk in ('burger','acai') else 'Serviços'}</a><a href="#horario">Horário</a></nav>
+  <nav><a href="links/">Todos os links</a><a href="#servicos">{'Cardápio' if nk in ('burger','acai') else 'Produtos' if nk == 'petloja' else 'Serviços'}</a><a href="#horario">Horário</a></nav>
 </footer>
 
 <div class="dock">
@@ -757,6 +779,7 @@ def gerar(p, pasta):
   var ig=C.instagram?'https://instagram.com/'+C.instagram:'#';
   var HREF={{WA:'https://wa.me/'+C.wa+'?text='+encodeURIComponent(C.waMsg),IG:ig,MAPS:C.maps,TEL:'tel:'+C.tel}};
   var ul=document.getElementById('list');
+  if(!C.instagram) L=L.filter(function(l){{return l.h!=='IG'}});
   L.forEach(function(l,i){{
     var h=HREF[l.h]||l.h, s=l.s==='IG'?(C.instagram?'@'+C.instagram:'@ a definir'):l.s;
     var li=document.createElement('li'); li.style.animationDelay=(0.08*i+0.1)+'s';
@@ -765,7 +788,7 @@ def gerar(p, pasta):
     ul.appendChild(li);
   }});
   document.getElementById('social').innerHTML=
-    '<a href="'+ig+'" aria-label="Instagram"'+(C.instagram?' target="_blank" rel="noopener"':'')+'>'+I.ig+'</a>'+
+    (C.instagram?'<a href="'+ig+'" aria-label="Instagram" target="_blank" rel="noopener">'+I.ig+'</a>':'')+
     '<a href="https://wa.me/'+C.wa+'" aria-label="WhatsApp" target="_blank" rel="noopener">'+I.wa+'</a>'+
     '<a href="'+C.maps+'" aria-label="Mapa" target="_blank" rel="noopener">'+I.pin+'</a>';
   var H={hours_js}, st=document.getElementById('status');
@@ -781,10 +804,14 @@ def gerar(p, pasta):
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(index)
     if CD:
         os.makedirs(os.path.join(out, "img"), exist_ok=True)
-        cp = lambda spec, name: shutil.copy(os.path.join(IMGROOT, srcpath(spec)), os.path.join(out, "img", name))
-        for i, c in enumerate(CD["cards"]): cp(c[3], f"s{i+1}.jpg")
-        cp(CD.get("hero", "g:0"), "hero.jpg")
-        shutil.copy(os.path.join(IMGROOT, "logo", CD["ig"] + ".jpg"), os.path.join(out, "img", "logo.jpg"))
+        # sem a pasta img/ (sessão na nuvem), mantém as imagens que já estão na demo
+        def cp(src, name):
+            src = os.path.join(IMGROOT, src); dst = os.path.join(out, "img", name)
+            if os.path.exists(src): shutil.copy(src, dst)
+            elif not os.path.exists(dst): print(f"  aviso: falta {src} (fica sem {name})")
+        for i, c in enumerate(CD["cards"]): cp(srcpath(c[3]), f"s{i+1}.jpg")
+        cp(srcpath(CD.get("hero", "g:0")), "hero.jpg")
+        cp(os.path.join("logo", CD["ig"] + ".jpg"), "logo.jpg")
     os.makedirs(os.path.join(out, "links"), exist_ok=True)
     open(os.path.join(out, "links", "index.html"), "w", encoding="utf-8").write(links)
     if tem_agenda:

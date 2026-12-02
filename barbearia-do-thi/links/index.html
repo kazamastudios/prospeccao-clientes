@@ -96,6 +96,7 @@ function fh(x){x=x%24;var h=Math.floor(x),m=Math.round((x-h)*60);return h+'h'+(m
   var ig=C.instagram?'https://instagram.com/'+C.instagram:'#';
   var HREF={WA:'https://wa.me/'+C.wa+'?text='+encodeURIComponent(C.waMsg),IG:ig,MAPS:C.maps,TEL:'tel:'+C.tel};
   var ul=document.getElementById('list');
+  if(!C.instagram) L=L.filter(function(l){return l.h!=='IG'});
   L.forEach(function(l,i){
     var h=HREF[l.h]||l.h, s=l.s==='IG'?(C.instagram?'@'+C.instagram:'@ a definir'):l.s;
     var li=document.createElement('li'); li.style.animationDelay=(0.08*i+0.1)+'s';
@@ -104,7 +105,7 @@ function fh(x){x=x%24;var h=Math.floor(x),m=Math.round((x-h)*60);return h+'h'+(m
     ul.appendChild(li);
   });
   document.getElementById('social').innerHTML=
-    '<a href="'+ig+'" aria-label="Instagram"'+(C.instagram?' target="_blank" rel="noopener"':'')+'>'+I.ig+'</a>'+
+    (C.instagram?'<a href="'+ig+'" aria-label="Instagram" target="_blank" rel="noopener">'+I.ig+'</a>':'')+
     '<a href="https://wa.me/'+C.wa+'" aria-label="WhatsApp" target="_blank" rel="noopener">'+I.wa+'</a>'+
     '<a href="'+C.maps+'" aria-label="Mapa" target="_blank" rel="noopener">'+I.pin+'</a>';
   var H={"3": [[8.0, 20.0]], "4": [[8.0, 20.0]], "5": [[8.0, 20.0]], "6": [[8.0, 18.0]], "0": [[8.0, 12.0]], "1": [[8.0, 20.0]], "2": [[8.0, 20.0]]}, st=document.getElementById('status');

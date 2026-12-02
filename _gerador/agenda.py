@@ -94,7 +94,9 @@ def _dados(pasta):
         m = re.search(r"var services=(\[.*?\]);", s)
         servicos = [x[0] for x in json.loads(m.group(1))] if m else []
     # serviços que não são marcáveis (entrega, rações, ambiente...) ficam de fora
-    fora = re.compile(r"ração|rações|entrega|táxi|acessório|aberto|espaço com|curso|delivery", re.I)
+    # (cards marcados como destaque no cards.json têm a classe "sc rv dz" e já não entram acima)
+    fora = re.compile(r"ração|rações|entrega|táxi|acessório|aberto|espaço com|curso|delivery|unidade|desde \d|sinuca|lounge|"
+                      r"ambiente|equipe|hora marcada|fliperama|^n[ao] |^o espaço|bar e café|grupo vip", re.I)
     servicos = [x for x in servicos if not fora.search(x)] or servicos
     return s, H, wa, nome, servicos
 
@@ -142,7 +144,8 @@ def montar(pasta, passo=0.5):
     os.makedirs(os.path.join(pasta, "agendar"), exist_ok=True)
     open(os.path.join(pasta, "agendar", "index.html"), "w", encoding="utf-8").write(pagina)
     # botão no site (seção de horário) e item na página de links
-    if 'href="agendar/"' not in s:
+    hz = re.search(r'<section id="horario">.*?</section>', s, re.S)
+    if hz and 'href="agendar/"' not in hz.group(0):
         s2 = re.sub(r'(<section id="horario">.*?<div class="cta-row">\s*<a class="btn solid"[^>]*>.*?</a>)', lambda m: m.group(1) + '\n        <a class="btn line" href="agendar/">Agendar online</a>', s, count=1, flags=re.S)
         if s2 != s: open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(s2)
     if "lk-ag" not in lk:

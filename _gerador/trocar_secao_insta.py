@@ -15,7 +15,7 @@ RAIZ = os.path.dirname(AQUI)
 HORA_MARCADA = ("barber", "nail", "estetica", "pet", "vet")
 LABEL_NICHO = {"Barbearia": "barber", "Studio de unhas": "nail", "Estética": "estetica", "Hamburgueria": "burger",
                "Açaí": "acai", "Assistência técnica": "celular", "Oficina mecânica": "oficina",
-               "Pet shop": "pet", "Clínica veterinária": "vet"}
+               "Pet shop": "pet", "Loja pet": "petloja", "Clínica veterinária": "vet"}
 
 COMO_CSS = (
     ".passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(var(--fgr),.14)}"
@@ -47,6 +47,12 @@ def _passos(nk, agendar):
             ("Escolha o serviço", "Veja os serviços aqui em cima e escolha o que você quer."),
             ("Chame no WhatsApp", "Mande o serviço e o dia que fica melhor pra você."),
             ("Confirme o horário", "A confirmação do horário é feita por lá mesmo."),
+        ]
+    if nk == "petloja":
+        return ("Pedir", "é rapidinho"), "Da loja pra sua casa em três passos.", [
+            ("Escolha os produtos", "Veja aqui em cima o que tem na loja."),
+            ("Chame no WhatsApp", "Toque no botão e mande o seu pedido."),
+            ("Receba em casa", "A entrega você combina direto no WhatsApp."),
         ]
     if nk in ("burger", "acai"):
         return ("Pedir", "é rapidinho"), "Do cardápio pro WhatsApp em três passos.", [

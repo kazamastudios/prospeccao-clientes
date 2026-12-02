@@ -1816,12 +1816,6 @@
     "Acessórios pro passeio do seu pet.",
     "",
     "g:6"
-   ],
-   [
-    "Ofertas da semana",
-    "Promoções e brindes direto no WhatsApp.",
-    "",
-    "g:3"
    ]
   ]
  },
@@ -1850,7 +1844,7 @@
    ],
    [
     "Clínica veterinária",
-    "Clínica Veterinária da Aldeota, no mesmo endereço.",
+    "Atendimento veterinário no mesmo endereço.",
     "",
     "g:7"
    ],
@@ -1872,6 +1866,10 @@
     "",
     "g:2"
    ]
+  ],
+  "destaques": [
+   "Hora marcada",
+   "Na Rui Barbosa"
   ]
  },
  "94091146": {
@@ -1933,6 +1931,9 @@
     "endereco": "R. Atilano de Moura, 320 - Guararapes, Fortaleza - CE, 60810-180",
     "q": "Bob the dog Guararapes, R. Atilano de Moura, 320 - Guararapes, Fortaleza - CE"
    }
+  ],
+  "destaques": [
+   "Duas unidades"
   ]
  },
  "88028892": {
@@ -1982,6 +1983,9 @@
     "",
     "g:0"
    ]
+  ],
+  "destaques": [
+   "No Benfica"
   ]
  },
  "81912705": {
@@ -2080,6 +2084,10 @@
     "",
     "g:8"
    ]
+  ],
+  "destaques": [
+   "Sinuca",
+   "Lounge"
   ]
  },
  "88082506": {
@@ -2124,11 +2132,15 @@
     "g:4"
    ],
    [
-    "Desde 2019",
+    "Na Vasco da Gama",
     "R. Vasco da Gama, 914, Montese.",
     "",
     "g:2"
    ]
+  ],
+  "destaques": [
+   "Ambiente retrô",
+   "Na Vasco da Gama"
   ]
  },
  "98256167": {
@@ -2190,6 +2202,10 @@
     "endereco": "R. Santa Rita das Causas Impossíveis, 736 - Passaré, Fortaleza - CE, 60744-315",
     "q": "Barbearia do Thi Passaré, R. Santa Rita das Causas Impossíveis, 736 - Passaré, Fortaleza - CE"
    }
+  ],
+  "destaques": [
+   "Duas unidades",
+   "Equipe"
   ]
  }
 }
