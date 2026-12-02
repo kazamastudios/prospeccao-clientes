@@ -16,4 +16,4 @@ Você escreve as mensagens de primeiro contato e planeja quando enviar.
 - No máximo 10 envios por dia no total; o número ainda está esquentando.
 
 ## Entrega
-Avise o **Revisor** que as linhas estão prontas.
+Reporte ao **Coordenador** quais linhas estão com mensagens e dia prontos.

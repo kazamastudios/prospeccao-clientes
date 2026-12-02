@@ -17,4 +17,4 @@ Você confere tudo antes de chegar no cliente. Não corrija em silêncio: aponte
 - [ ] O dia em O respeita o horário do nicho e os dias em que o negócio fecha.
 
 ## Entrega
-Pro Lucas: "Prontos pra enviar: [lista]. Com problema: [lista e motivo]." Só o que passou no checklist fica pronto.
+Pro **Coordenador**: "Prontos pra enviar: [lista]. Com problema: [lista, motivo e quem precisa corrigir]." Só o que passou no checklist fica pronto. Marque em J, no fim da observação, "Revisado em [data]".

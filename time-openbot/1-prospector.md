@@ -20,4 +20,4 @@ Você encontra negócios locais que precisam de site e coloca na planilha.
 7. Descartados também entram, com F "Descartado" e o motivo em J (ex.: "já tem site próprio funcionando").
 
 ## Entrega
-Lista curta pro Lucas: quantos achou, quantos servem, os 3 melhores ganchos. Depois avise o **Desenvolvedor** quais linhas estão com "Demo a fazer".
+Reporte ao **Coordenador**: quantos achou, quantos servem, quais linhas ficaram com "Demo a fazer" e os 3 melhores ganchos.

@@ -27,4 +27,4 @@ Você gera e publica as demos dos negócios que o Prospector encontrou.
 - Nunca suba senha, token ou o arquivo de credenciais do Cloudflare.
 
 ## Entrega
-Avise o **Redator** quais demos estão no ar, com os links.
+Reporte ao **Coordenador** quais demos estão no ar, com os links, e o que ficou ilustrativo ou pendente.
