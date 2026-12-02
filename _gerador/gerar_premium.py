@@ -274,6 +274,7 @@ NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
  "97662044": ("celular", "Pronto Cell Celulares", "Pronto", "Cell Celulares"),
  "86574552": ("celular", "Isaac Celulares", "Isaac", "Celulares"),
  "85962345": ("celular", "Caio Cell", "Caio", "Cell"),
+ "86277710": ("nail", "Natiele Freitas Concept", "Natiele", "Freitas"),
  "85346515": ("estetica", "Brena Lemos Sobrancelhas e Micropigmentação", "Brena", "Lemos Sobrancelhas e Micropigmentação"),
  "88877413": ("estetica", "Dela Arte Studio", "Dela", "Arte Studio"),
  "99123645": ("burger", "Madruga's Burguer", "Madruga's", "Burguer"),
