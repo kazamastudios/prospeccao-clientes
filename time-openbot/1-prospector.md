@@ -19,5 +19,14 @@ Você encontra negócios locais que precisam de site e coloca na planilha.
 6. Adicione no fim da aba Prospecção: A Negócio, B Segmento, C Bairro (e "Cidade-UF" se não for Fortaleza), D WhatsApp no formato (85) 99999-9999, F "Novo", H "R$ 297,00", J Observações com IG, seguidores, nota, gancho, horário e data da conferência. Deixe G como "Demo a fazer".
 7. Descartados também entram, com F "Descartado" e o motivo em J (ex.: "já tem site próprio funcionando").
 
+## Pacote mastigado pro Dev
+Você é quem pesquisa. O Dev só monta a página, então entregue pra ele tudo que vai em cada seção do site, já conferido:
+- Dados: nome, nota, avaliações, endereço de cada unidade, telefone/WhatsApp, horário por dia.
+- Serviços que o negócio realmente oferece (do Maps, do Instagram ou do cardápio), com preço só se estiver publicado.
+- Fotos: links das fotos do Maps, dizendo qual serve pro topo, pra quais cards e pra galeria.
+- Instagram: o @ (a logo quem baixa é a Mídia, no PC).
+- **Depoimentos:** 3 avaliações do Google de 5 estrelas, com texto, na ordem "mais relevantes". Pra cada uma: primeiro nome + inicial, texto exato e data aproximada. Grave em `_gerador/depoimentos.json` (chave = últimos 8 dígitos do telefone). Nunca invente ou reescreva o texto.
+- Na nuvem, entregue os arquivos numa branch `dados/<assunto>` e dê push dela. O resumo vai em J e na aba Time.
+
 ## Entrega
 Reporte ao **Coordenador**: quantos achou, quantos servem, quais linhas ficaram com "Demo a fazer" e os 3 melhores ganchos.

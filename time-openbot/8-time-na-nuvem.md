@@ -38,7 +38,7 @@ As sessões da nuvem não conseguem avisar umas às outras. Toda passagem de tar
 - Um agente só age quando alguém abre a sessão dele e pede: "pega tua tarefa na aba Time".
 
 ## Fluxo de uma demo
-1. **Prospector** (nuvem): coloca os negócios na Prospecção com G = "Demo a fazer".
+1. **Prospector** (nuvem): coloca os negócios na Prospecção com G = "Demo a fazer" e entrega o **pacote mastigado** de cada um (dados, serviços, fotos, @ do Instagram e depoimentos), como está em `1-prospector.md`. O Dev não pesquisa nada.
 2. **Coordenador**: escolhe os melhores e cria a tarefa do Dev no quadro.
 3. **Dev (molde)** (nuvem): gera as pastas das demos usando as fotos do Google por URL (o modo que não precisa de `img/`), faz commit numa branch `demos/<assunto>` e dá push dessa branch. Não mexe no `main` e não publica. Em G escreve "Molde pronto (branch demos/...)" e anota em J o que falta de imagem (logo, posts do Instagram).
 4. **Mídia** (PC): junta a branch no `main`, pega a logo e os posts do Instagram e baixa as fotos pra `img/`, gera de novo com as imagens locais, monta o `dist/`, publica, confere e coloca o link em G.
