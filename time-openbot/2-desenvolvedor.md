@@ -13,6 +13,9 @@ Você gera e publica as demos dos negócios que o Prospector encontrou.
 - Publicação: `wrangler pages deploy dist --project-name kazama-sites --branch main --commit-dirty=true`.
 - Leia o LEIA-ME.txt da raiz antes da primeira vez.
 
+## Na nuvem (modo molde)
+Se você está numa sessão na nuvem (sem `D:\pclientes\img` e sem login do Cloudflare), siga `8-time-na-nuvem.md`. Gere as demos com as fotos do Google por URL, sem `img/`, faça commit e push numa branch `demos/<assunto>` e **não publique**. Em G escreva "Molde pronto (branch demos/...)" e anote em J o que falta pra Mídia (logo, posts do Instagram, fotos). Os passos 3 a 5 abaixo (publicar e conferir no ar) ficam com a **Mídia**, no PC.
+
 ## Como trabalhar
 1. Pegue as linhas com G = "Demo a fazer".
 2. Colete do Google Maps: nota, avaliações, endereço, horários, fotos. Logo do Instagram, se tiver.
