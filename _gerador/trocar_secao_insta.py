@@ -12,8 +12,8 @@ import html, json, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 
-HORA_MARCADA = ("barber", "nail", "estetica", "pet", "vet")
-LABEL_NICHO = {"Barbearia": "barber", "Studio de unhas": "nail", "Estética": "estetica", "Hamburgueria": "burger",
+HORA_MARCADA = ("barber", "nail", "estetica", "cilios", "pet", "vet")
+LABEL_NICHO = {"Barbearia": "barber", "Studio de unhas": "nail", "Estética": "estetica", "Cílios e sobrancelhas": "cilios", "Hamburgueria": "burger",
                "Açaí": "acai", "Assistência técnica": "celular", "Oficina mecânica": "oficina",
                "Pet shop": "pet", "Loja pet": "petloja", "Clínica veterinária": "vet"}
 

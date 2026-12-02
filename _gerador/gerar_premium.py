@@ -241,6 +241,21 @@ NICHOS = {
    brand_icon="heart", links_svc=("Serviços", "Consultas, vacinas, exames e banho"), links_main_sub="Fale com a clínica no WhatsApp",
    links_cta="Agendar consulta"),
 }
+# cílios e sobrancelha: visual da estética, textos do segmento (serviços genéricos, ilustrativos)
+NICHOS["cilios"] = dict(NICHOS["estetica"],
+   label="Cílios e sobrancelhas",
+   hero=("Olhar marcante", "com cílios e sobrancelhas feitos com técnica e capricho."),
+   manifesto="Cada rosto pede um desenho. Por isso a gente olha com calma e faz <em>o que valoriza o seu olhar</em>, sem exagero.",
+   marquee=["Cílios", "olhar", "Sobrancelhas", "design", "Lash lifting", "autoestima", "Henna", "cuidado"],
+   svc_title=("Cuidados", "pro seu olhar"), svc_lead="Toque no procedimento e já chame no WhatsApp pra agendar.",
+   services=[("Extensão de cílios", "Fio a fio ou volume, do seu jeito."), ("Manutenção de cílios", "Pra manter o olhar sempre em dia."),
+             ("Lash lifting", "Curvatura natural nos seus fios."), ("Design de sobrancelhas", "Harmonia para o seu rosto."),
+             ("Henna", "Mais cor e preenchimento."), ("Remoção de cílios", "Feita com cuidado, sem agredir os fios.")],
+   price_note="Valores pelo WhatsApp.",
+   gal=[("sparkle", "Um momento só seu."), ("face", "Olhar"), ("brush", "Design"), ("sparkle", "Cílios"), ("lotus", "Resultado")],
+   cta="Agendar horário", final=("Bora", "agendar?"),
+   msg="Olá! Vim pelo site e gostaria de agendar um horário.", msg_svc="Olá! Vim pelo site e queria agendar: {s}.",
+   links_svc=("Procedimentos", "Cílios e sobrancelhas"), links_main_sub="Agende pelo WhatsApp", links_cta="Agendar horário")
 
 
 FX = {
@@ -270,7 +285,7 @@ NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
  "91233550": ("pet", "Alê Pet's", "Alê", "Pet's"),
  "86218505": ("acai", "Açaí de Primeira", "Açaí", "de Primeira"),
  "85178178": ("nail", "Natalia Martins Nail Design", "Natalia", "Martins Nail Design"),
- "91220676": ("estetica", "VL Cílios", "VL", "Cílios"),
+ "91220676": ("cilios", "VL Cílios", "VL", "Cílios"),
  "97662044": ("celular", "Pronto Cell Celulares", "Pronto", "Cell Celulares"),
  "86574552": ("celular", "Isaac Celulares", "Isaac", "Celulares"),
  "85962345": ("celular", "Caio Cell", "Caio", "Cell"),
