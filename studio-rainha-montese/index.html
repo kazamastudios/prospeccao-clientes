@@ -55,8 +55,9 @@ nav.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify
 .hero{position:relative;min-height:calc(100svh - 90px);padding:4vh var(--pad) 6vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .hero .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 @keyframes pole{to{background-position:0 400px}}
-.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-dim);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.eyebrow i{width:36px;height:1px;background:var(--brass);display:inline-block}
+.eyebrow{align-self:flex-start;display:inline-flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:100%;font-size:13px;font-weight:600;letter-spacing:.16em;line-height:1.35;text-transform:uppercase;color:var(--bone);padding:9px 16px;border-radius:999px;background:var(--ink);background:color-mix(in srgb,var(--ink) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(var(--fgr),.14)}
+.eyebrow i{width:28px;height:2px;border-radius:2px;background:var(--brass);display:inline-block}.eyebrow span{color:var(--brass)}
+@media(min-width:900px){.eyebrow{font-size:14px}}@media(max-width:560px){.eyebrow{gap:8px;letter-spacing:.1em;padding:8px 13px;border-radius:16px}.eyebrow i{width:18px}.eyebrow .ec{display:none}}
 h1.mega{font-weight:var(--mw);text-transform:uppercase;line-height:.82;letter-spacing:-.045em;font-size:clamp(64px,var(--megavw),330px);margin:18px 0 10px;display:flex;flex-wrap:wrap;gap:0 .12em}
 h1.mega .w{display:inline-flex;overflow:hidden;padding:0 .1em .2em;margin:0 -.1em -.2em}
 h1.mega .c{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
@@ -186,7 +187,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 
 <header class="hero">
   <div class="fx" aria-hidden="true"></div><div class="photo" style="background-image:url('https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TYbEZDUF9IRpePGMXiy5YvVZ2W5S6C6X0GwyoFepm7G16uuD9F2A-CHbx7_nb1A_mhCvsQXvx6hPOGMhFT00xIoRNRqgIW7mdOlykBV3nO-AuMSPjINE4NHz7Mze40a0EXG5ADqX5wC4Y=w1800-k-no'), url('img/hero.jpg')"></div>
-  <div class="eyebrow"><i></i>Studio de unhas<span>·</span>Montese<span>·</span>Fortaleza</div>
+  <div class="eyebrow"><i></i>Studio de unhas<span>·</span>Montese<span class="ec">·</span><span class="ec">Fortaleza</span></div>
   <h1 class="mega" aria-label="Studio Rainha Montese"><span class="w"><span class="c">S</span><span class="c">t</span><span class="c">u</span><span class="c">d</span><span class="c">i</span><span class="c">o</span></span><span class="w"><em><span class="c">R</span><span class="c">a</span><span class="c">i</span><span class="c">n</span><span class="c">h</span><span class="c">a</span></em></span></h1>
   <div class="hero-foot">
     <div>

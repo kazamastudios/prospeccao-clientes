@@ -622,7 +622,7 @@ def gerar(p, pasta):
 
 <header class="hero">
   <div class="fx" aria-hidden="true"></div>{hero_photo}
-  <div class="eyebrow"><i></i>{E(N['label'])}<span>·</span>{E(bairro)}<span>·</span>{E(cidade)}</div>
+  <div class="eyebrow"><i></i>{E(N['label'])}<span>·</span>{E(bairro)}<span class="ec">·</span><span class="ec">{E(cidade)}</span></div>
   <h1 class="mega" aria-label="{E(nome)}">{mega}</h1>
   <div class="hero-foot">
     <div>
