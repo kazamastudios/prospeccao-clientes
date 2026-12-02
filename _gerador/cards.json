@@ -1774,5 +1774,422 @@
     "g:5"
    ]
   ]
+ },
+ "87212189": {
+  "ig": "jhonpetfortaleza",
+  "logo": true,
+  "hero": "g:0",
+  "gal": [
+   "g:7",
+   "g:5",
+   "g:1"
+  ],
+  "agenda": false,
+  "note": "Preços, estoque e entrega pelo WhatsApp.",
+  "cards": [
+   [
+    "Rações premium",
+    "Golden, Premier, N&D, Matisse, Fórmula Natural e mais.",
+    "",
+    "g:9"
+   ],
+   [
+    "Entrega em domicílio",
+    "Pediu no WhatsApp, chega na sua casa.",
+    "",
+    "g:0"
+   ],
+   [
+    "Linha para gatos",
+    "Rações para filhotes, adultos e castrados.",
+    "",
+    "g:4"
+   ],
+   [
+    "Petiscos e higiene",
+    "Variedade de petiscos e produtos de higiene e saúde.",
+    "",
+    "g:8"
+   ],
+   [
+    "Coleiras e guias",
+    "Acessórios pro passeio do seu pet.",
+    "",
+    "g:6"
+   ],
+   [
+    "Ofertas da semana",
+    "Promoções e brindes direto no WhatsApp.",
+    "",
+    "g:3"
+   ]
+  ]
+ },
+ "99320051": {
+  "ig": "chicpet.ce",
+  "logo": true,
+  "hero": "g:0",
+  "gal": [
+   "g:1",
+   "g:3",
+   "g:8"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Banho e tosa",
+    "Estética animal com hora marcada.",
+    "",
+    "g:3"
+   ],
+   [
+    "Tosa e acabamento",
+    "Seu pet volta cheiroso e arrumado.",
+    "",
+    "g:1"
+   ],
+   [
+    "Clínica veterinária",
+    "Clínica Veterinária da Aldeota, no mesmo endereço.",
+    "",
+    "g:7"
+   ],
+   [
+    "Pet shop",
+    "Rações, petiscos e acessórios.",
+    "",
+    "g:6"
+   ],
+   [
+    "Hora marcada",
+    "Agende pelo WhatsApp e evite espera.",
+    "",
+    "g:8"
+   ],
+   [
+    "Na Rui Barbosa",
+    "Av. Rui Barbosa, 1946, Aldeota.",
+    "",
+    "g:2"
+   ]
+  ]
+ },
+ "94091146": {
+  "ig": "bobthedogpetshop",
+  "logo": true,
+  "hero": "g:3",
+  "gal": [
+   "g:0",
+   "g:11",
+   "g:17"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Banho",
+    "Banheiras de verdade e produtos pra cada pelagem.",
+    "",
+    "g:6"
+   ],
+   [
+    "Tosa",
+    "Higiênica, na máquina ou na tesoura.",
+    "",
+    "g:1"
+   ],
+   [
+    "Estética animal",
+    "Hidratação, penteado e higiene bucal.",
+    "",
+    "g:14"
+   ],
+   [
+    "Day care",
+    "Seu pet brincando e bem cuidado enquanto você trabalha.",
+    "",
+    "g:8"
+   ],
+   [
+    "Veterinário",
+    "Atendimento veterinário pro seu pet.",
+    "",
+    "g:4"
+   ],
+   [
+    "Duas unidades",
+    "Aldeota e Guararapes.",
+    "",
+    "g:10"
+   ]
+  ],
+  "unidades": [
+   {
+    "nome": "Unidade Aldeota",
+    "endereco": "R. Leonardo Mota, 1500 - Aldeota, Fortaleza - CE, 60170-041",
+    "q": "Bob the Dog, R. Leonardo Mota, 1500 - Aldeota, Fortaleza - CE"
+   },
+   {
+    "nome": "Unidade Guararapes",
+    "endereco": "R. Atilano de Moura, 320 - Guararapes, Fortaleza - CE, 60810-180",
+    "q": "Bob the dog Guararapes, R. Atilano de Moura, 320 - Guararapes, Fortaleza - CE"
+   }
+  ]
+ },
+ "88028892": {
+  "ig": "petpuramor",
+  "logo": true,
+  "hero": "g:0",
+  "gal": [
+   "g:3",
+   "g:4",
+   "g:1"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Banho e tosa",
+    "Seu pet cheiroso e bem cuidado, com hora marcada.",
+    "",
+    "g:3"
+   ],
+   [
+    "Estética animal",
+    "Tosa, hidratação e acabamento.",
+    "",
+    "g:4"
+   ],
+   [
+    "Consultas veterinárias",
+    "Cuidado com a saúde e a vacinação do seu pet.",
+    "",
+    "g:5"
+   ],
+   [
+    "Táxi dog",
+    "A gente busca e leva o seu pet.",
+    "",
+    "g:1"
+   ],
+   [
+    "Pet shop",
+    "Rações, petiscos e acessórios.",
+    "",
+    "g:2"
+   ],
+   [
+    "No Benfica",
+    "R. Joaquim Magalhães, 139.",
+    "",
+    "g:0"
+   ]
+  ]
+ },
+ "81912705": {
+  "ig": "forpetsce",
+  "logo": true,
+  "hero": "g:0",
+  "gal": [
+   "g:4",
+   "g:7",
+   "g:3"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Banho e tosa",
+    "Com hora marcada e muito carinho.",
+    "",
+    "g:6"
+   ],
+   [
+    "Tosa na tesoura",
+    "Acabamento caprichado pra cada raça.",
+    "",
+    "g:9"
+   ],
+   [
+    "Clínica veterinária",
+    "Cuidado com a saúde do seu pet.",
+    "",
+    "g:5"
+   ],
+   [
+    "Acessórios",
+    "Coleiras, guias, roupinhas e brinquedos.",
+    "",
+    "g:1"
+   ],
+   [
+    "Pet shop",
+    "Rações e petiscos em um só lugar.",
+    "",
+    "g:2"
+   ],
+   [
+    "Aberto até domingo",
+    "Domingo pela manhã também.",
+    "",
+    "g:8"
+   ]
+  ]
+ },
+ "98330665": {
+  "ig": "mr.xcomplexo",
+  "logo": true,
+  "hero": "g:4",
+  "gal": [
+   "g:0",
+   "g:6",
+   "g:8"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Corte masculino",
+    "Degradê, tesoura ou máquina, do seu jeito.",
+    "",
+    "g:7"
+   ],
+   [
+    "Barba",
+    "Toalha, navalha e acabamento.",
+    "",
+    "g:2"
+   ],
+   [
+    "Corte + barba",
+    "O combo pra sair renovado.",
+    "",
+    "g:1"
+   ],
+   [
+    "Corte na tesoura",
+    "Detalhe e acabamento caprichado.",
+    "",
+    "g:9"
+   ],
+   [
+    "Sinuca",
+    "Mesa de sinuca pra esperar sua vez.",
+    "",
+    "g:5"
+   ],
+   [
+    "Lounge",
+    "Sofás, TV e ambiente pra relaxar.",
+    "",
+    "g:8"
+   ]
+  ]
+ },
+ "88082506": {
+  "ig": "barbadeferrobarbearia",
+  "logo": true,
+  "hero": "g:3",
+  "gal": [
+   "g:6",
+   "g:0",
+   "g:8"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Corte masculino",
+    "Degradê, máquina ou tesoura.",
+    "",
+    "g:7"
+   ],
+   [
+    "Barba completa",
+    "Toalha quente, navalha e acabamento.",
+    "",
+    "g:5"
+   ],
+   [
+    "Corte + barba",
+    "O combo pra sair renovado.",
+    "",
+    "g:9"
+   ],
+   [
+    "Sobrancelha",
+    "Acabamento rápido e alinhado.",
+    "",
+    "g:1"
+   ],
+   [
+    "Ambiente retrô",
+    "Quadros, discos e estilo vintage.",
+    "",
+    "g:4"
+   ],
+   [
+    "Desde 2019",
+    "R. Vasco da Gama, 914, Montese.",
+    "",
+    "g:2"
+   ]
+  ]
+ },
+ "98256167": {
+  "ig": "barbeariadothi",
+  "logo": true,
+  "hero": "g:0",
+  "gal": [
+   "g:12",
+   "g:11",
+   "g:1"
+  ],
+  "note": "Valores sob consulta pelo WhatsApp.",
+  "cards": [
+   [
+    "Corte masculino",
+    "Degradê, máquina ou tesoura.",
+    "",
+    "g:3"
+   ],
+   [
+    "Degradê",
+    "Acabamento na navalha.",
+    "",
+    "g:6"
+   ],
+   [
+    "Platinado",
+    "Descoloração e luzes.",
+    "",
+    "g:7"
+   ],
+   [
+    "Barba",
+    "Toalha, navalha e acabamento.",
+    "",
+    "g:8"
+   ],
+   [
+    "Duas unidades",
+    "Montese e Passaré.",
+    "",
+    "g:10"
+   ],
+   [
+    "Equipe",
+    "Time de barbeiros pra te atender.",
+    "",
+    "g:9"
+   ]
+  ],
+  "unidades": [
+   {
+    "nome": "Unidade Montese",
+    "endereco": "R. Frei Orlando, 305 - Montese, Fortaleza - CE, 60425-290",
+    "q": "Barbearia do Thi Montese, Rua Frei Orlando, 305 - Montese, Fortaleza - CE"
+   },
+   {
+    "nome": "Unidade Passaré",
+    "endereco": "R. Santa Rita das Causas Impossíveis, 736 - Passaré, Fortaleza - CE, 60744-315",
+    "q": "Barbearia do Thi Passaré, R. Santa Rita das Causas Impossíveis, 736 - Passaré, Fortaleza - CE"
+   }
+  ]
  }
 }
