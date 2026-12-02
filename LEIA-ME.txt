@@ -15,24 +15,5 @@ Cliente sem interesse: apague a pasta dele, rode os passos 1 e 2.
 
 Ao fechar com o cliente: remova a faixa "Modelo de demonstração" (div class="ribbon"), peça logo em alta e fotos oficiais.
 
-==============================================================
-FEED DO INSTAGRAM (seção "04 No Instagram")
-==============================================================
-Na demo, a seção mostra 8 fotos em 4 colunas (img/p1..p8.jpg): os 6 posts atuais do perfil + fotos do Google.
-Quando o cliente fechar, ative o feed automático (5 minutos):
-
-1. Crie uma conta grátis em https://behold.so
-2. Conecte o Instagram do cliente: mande pra ele o link de autorização
-   do Behold (ele entra com o próprio login; a conta precisa ser
-   Profissional/Comercial ou Criador de conteúdo).
-3. Crie um feed do tipo "JSON" e copie a URL (https://feeds.behold.so/XXXX).
-4. No index.html do cliente, procure  var FEED=""  e cole a URL entre as aspas.
-   (Ou coloque "feed": "URL" no cards.json e rode o gerador de novo.)
-
-Pronto: os posts mais recentes aparecem sozinhos, cada um com link pro post
-(no plano grátis vêm 6; as 2 últimas casas continuam com as fotos salvas).
-- Plano grátis: 6 posts, atualiza 1x por dia, 1.200 visualizações por mês.
-  O site guarda o feed no navegador por 6h, pra gastar menos visualizações.
-- Se o feed falhar ou a cota acabar, as fotos salvas continuam aparecendo.
-- Plano Starter (US$ 10/mês): atualiza de hora em hora e 15.000 visualizações.
-  Dá pra repassar no plano anual do cliente, se ele quiser.
+Seção "04 Como funciona": 3 passos sem foto (agendar, pedir ou orçamento, conforme o nicho).
+Não há mais integração com o Instagram. Demos antigas: python _gerador/trocar_secao_insta.py

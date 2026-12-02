@@ -5,6 +5,7 @@ import json, re, sys, os, html, urllib.parse, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import horario as HZ
 import agenda as AG
+import trocar_secao_insta as TS
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE_CSS = open(os.path.join(AQUI, "base.css"), encoding="utf-8").read()
@@ -472,21 +473,12 @@ def gerar(p, pasta):
         ".sc p{font-size:13.5px;opacity:.85;margin-top:6px;line-height:1.35;color:#fff}"
         ".sc .go{display:inline-flex;margin-top:12px;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;color:#fff;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);transition:background .3s}.sc:hover .go{background:var(--brass);color:var(--onac);border-color:var(--brass)}"
         "@media(max-width:560px){.sc{border-radius:16px}.sc .b{left:12px;right:12px;bottom:12px}.sc p{font-size:12px}.sc .go{padding:6px 10px;font-size:12px;margin-top:8px}.sc .pr{font-size:11.5px;padding:5px 9px}}"
-        ".igh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}"".igme{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.igme img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--brass)}"".igme b{display:block;font-size:17px}.igme small{display:block;font-size:12.5px;opacity:.65;margin-top:2px}"".igfollow{font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px;background:var(--brass);color:var(--onac);text-decoration:none;transition:transform .3s var(--ease)}.igfollow:hover{transform:translateY(-2px)}"".igg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}"".igp{position:relative;display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--ink-2)}"".igp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease)}.igp:hover img{transform:scale(1.06)}"".igp .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;background:rgba(0,0,0,.45);color:#fff;opacity:0;transition:opacity .35s}.igp:hover .ov{opacity:1}"".igp .ov svg{width:30px;height:30px;stroke:#fff}.igp .ov small{font-size:12.5px;line-height:1.4}"".igp .vd{position:absolute;top:10px;right:10px;color:#fff;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.6)}""@media(max-width:560px){.igg{gap:4px}.igp{border-radius:4px}.igme img{width:44px;height:44px}.igfollow{width:100%;text-align:center}}"
         "h1.mega em{display:inline-flex}h1.mega em .c{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em;color:var(--brass)}")
 
     marquee = "".join(f"<span>{E(w)}</span>" for w in N["marquee"]) * 2
-    big_ic, big_cap = N["gal"][0]
-    def img(i, w):
-        return (f'<img src="{FOTOS[i]}=w{w}-k-no" alt="{E(nome)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if i < len(FOTOS) else "")
-    gal = f'<figure class="frame big rv">{svg(big_ic, 1.2)}{img(1 if len(FOTOS) > 1 else 0, 1200)}<figcaption>{E(big_cap)}</figcaption></figure>' + "".join(
-        f'<figure class="frame rv">{svg(i, 1.4)}{img(j + 2, 700)}<figcaption>{E(c)}</figcaption></figure>' for j, (i, c) in enumerate(N["gal"][1:]))
     hero_photo = (f'<div class="photo" style="background-image:url(\'{FOTOS[0]}=w1800-k-no\')"></div>' if FOTOS else "")
-    svc_html = ""; uses_stock = False; n_ig = 0
+    svc_html = ""; uses_stock = False
     if CD:
-        gl = CD["gal"]
-        gal = (f'<figure class="frame big rv"><img src="img/g1.jpg" alt="{E(nome)}" loading="lazy"><figcaption>{E(big_cap)}</figcaption></figure>' +
-               "".join(f'<figure class="frame rv"><img src="img/g{j+2}.jpg" alt="{E(nome)}" loading="lazy"></figure>' for j in range(len(gl) - 1)))
         ht, hx = CD.get("hero", "g:0").split(":")
         if ht == "g" and int(hx) < len(FOTOS):
             hero_bg = f"url('{FOTOS[int(hx)]}=w1800-k-no'), url('img/hero.jpg')"
@@ -502,46 +494,6 @@ def gerar(p, pasta):
                          f'<span class="n">{i+1:02d}</span>{price}'
                          f'<span class="b"><h3>{E(t)}</h3><p>{E(dsc)}</p><span class="go">{E(N["cta_short"])} &#8599;</span></span></a>')
         svc_html = '<div class="svc2">' + "".join(cards) + "</div>"
-        import glob as _g
-        igf = sorted(_g.glob(os.path.join(IMGROOT, "ig", CD["ig"] + "_*.jpg")), key=lambda f: int(f.rsplit("_", 1)[1][:-4]))
-        POSTS = [os.path.relpath(f, IMGROOT) for f in igf][:8]
-        n_ig = len(POSTS)
-        for gs in CD["gal"] + [f"g:{i}" for i in range(8)]:
-            if len(POSTS) >= 8: break
-            sp_ = srcpath(gs)
-            if os.path.exists(os.path.join(IMGROOT, sp_)) and sp_ not in POSTS: POSTS.append(sp_)
-        CD["_posts"] = POSTS
-        igurl = f"https://instagram.com/{ig_user}"
-        tiles = "".join(f'<a class="igp rv" href="{igurl}" target="_blank" rel="noopener"><img src="img/p{i+1}.jpg" alt="Post de @{E(ig_user)}" loading="lazy"><span class="ov"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#fff"/></svg></span></a>' for i in range(len(POSTS)))
-        feed_url = CD.get("feed", "")
-        gal = f"""<div class="igh rv">
-    <a class="igme" href="{igurl}" target="_blank" rel="noopener"><img src="img/logo.jpg" alt="{E(nome)}"><span><b>@{E(ig_user)}</b><small id="igsub">{"Siga no Instagram" if not n_ig else "Últimos posts do Instagram"}</small></span></a>
-    <a class="igfollow" href="{igurl}" target="_blank" rel="noopener">Seguir no Instagram &#8599;</a>
-  </div>
-  <div class="igg" id="igfeed">{tiles}</div>
-<script>
-/* ====== FEED DO INSTAGRAM ======
-   Cole em FEED a URL do feed JSON (ex.: https://feeds.behold.so/SEU_ID).
-   Com a URL preenchida, os posts mais recentes aparecem aqui sozinhos.
-   Vazio = mostra as fotos salvas em img/p1..p8.jpg. */
-(function(){{
-  var FEED={json.dumps(feed_url)}, KEY='igfeed:'+FEED, box=document.getElementById('igfeed');
-  if(!FEED) return;
-  function esc(t){{return String(t||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}}
-  function draw(d){{
-    var ps=(d&&d.posts)||[]; if(!ps.length) return;
-    var keep=[].slice.call(box.children);box.innerHTML=ps.slice(0,8).map(function(p){{
-      var src=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl||p.img;
-      var vid=/VIDEO|REEL/.test(p.mediaType||'')?'<span class="vd">&#9654;</span>':'';
-      var cap=(p.prunedCaption||p.caption||'').slice(0,90);
-      return '<a class="igp in" href="'+esc(p.permalink||p.link||'{igurl}')+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(cap||'Post do Instagram')+'" loading="lazy">'+vid+'<span class="ov"><small>'+esc(cap)+'</small></span></a>';
-    }}).join('');keep.slice(Math.min(ps.length,8)).forEach(function(n){{box.appendChild(n)}});
-  }}
-  try{{var c=JSON.parse(localStorage.getItem(KEY)||'null'); if(c&&Date.now()-c.t<216e5){{draw(c.d);return;}}}}catch(e){{}}
-  fetch(FEED).then(function(r){{return r.ok?r.json():null}}).then(function(d){{if(!d)return; draw(d); try{{localStorage.setItem(KEY,JSON.stringify({{t:Date.now(),d:d}}))}}catch(e){{}}}}).catch(function(){{}});
-}})();
-</script>"""
-    gal_note = (("Fotos do perfil no Google." if not n_ig else "Prévia com os posts atuais do perfil.") + " No site no ar, este bloco puxa os posts novos do Instagram automaticamente." if CD else f"Fotos do perfil da {E(nome)} no Google Maps." if FOTOS else f"Imagens ilustrativas: no site final entram as fotos reais da {E(nome)}.")
     stat3 = (f'<div class="stat rv"><b data-count="{dias_abertos}">0</b><span>Dias por semana abertos pra você</span></div>'
              if 0 < dias_abertos < 7 else
              '<div class="stat rv"><b data-count="7">0</b><span>Dias por semana abertos pra você</span></div>' if dias_abertos == 7 else "")
@@ -555,6 +507,8 @@ def gerar(p, pasta):
         "telephone": p.get("phone_number", ""), "aggregateRating": {"@type": "AggregateRating", "ratingValue": f"{p.get('rating', 0):.1f}", "reviewCount": str(aval)}}, ensure_ascii=False)
     brand = svg(N["brand_icon"], 5).replace('stroke-width="5"', f'stroke="{T["AC"]}" stroke-width="6"')
     if CD and CD.get("logo"): brand = '<img src="img/logo.jpg" alt="" class="lg">'
+    tem_agenda = nk in AG.NICHOS_AGENDA and (CD or {}).get("agenda", True)
+    secao_como = TS.secao_como(nk, E(wa), WA_SVG, E(N["cta"]), tem_agenda)
     h_a, h_b = N["hero"]; f_a, f_b = N["final"]; st_a, st_b = (CD or {}).get("svc_title") or N["svc_title"]
     # mapa (Google Maps embutido, sem chave de API). Várias lojas: "unidades" no cards.json,
     # lista de {"nome": ..., "endereco": ..., "q": "texto de busca no Maps"}
@@ -614,11 +568,11 @@ def gerar(p, pasta):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
 <script type="application/ld+json">{schema}</script>
-<style>{css}{mega_css}{MAPA_CSS}{HZ.CSS}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
+<style>{css}{mega_css}{MAPA_CSS}{HZ.CSS}{TS.COMO_CSS}.kz{{color:inherit;opacity:.55;text-decoration:none;transition:opacity .3s}}.kz:hover{{opacity:1}}</style>
 </head>
 <body>
 <div class="pre" aria-hidden="true"><span>{E((ca + ' ' + cb).strip())}</span></div>
-<div class="ribbon">Modelo de demonstração feito pela Kazama Studios · {"fotos do Instagram e Google do negócio" if CD else "fotos do Google Maps" if FOTOS else "fotos ilustrativas"}</div>
+<div class="ribbon">Modelo de demonstração feito pela Kazama Studios · {"fotos do Google e do Instagram do negócio" if CD else "fotos do Google Maps" if FOTOS else "fotos ilustrativas"}</div>
 
 <nav class="top">
   <a class="brand" href="#">{brand}{E((ca + ' ' + cb).strip())}</a>
@@ -669,13 +623,10 @@ def gerar(p, pasta):
     <div class="stat rv"><b data-count="{aval}">0</b><span>Avaliações de clientes</span></div>
     {stat3}
   </div>
+  {TS.link_avaliacoes(E(maps))}
 </section>
 
-<section id="insta">
-  <div class="label">04 <b>{'No Instagram' if CD else 'O ambiente'}</b></div>
-  {gal if CD else '<div class="gal">' + gal + '</div>'}
-  <p class="gal-note">{gal_note}</p>
-</section>
+{secao_como}
 
 <section id="visite">
   <div class="svc-head">
@@ -832,12 +783,11 @@ def gerar(p, pasta):
         os.makedirs(os.path.join(out, "img"), exist_ok=True)
         cp = lambda spec, name: shutil.copy(os.path.join(IMGROOT, srcpath(spec)), os.path.join(out, "img", name))
         for i, c in enumerate(CD["cards"]): cp(c[3], f"s{i+1}.jpg")
-        for i, ps in enumerate(CD["_posts"]): shutil.copy(os.path.join(IMGROOT, ps), os.path.join(out, "img", f"p{i+1}.jpg"))
         cp(CD.get("hero", "g:0"), "hero.jpg")
         shutil.copy(os.path.join(IMGROOT, "logo", CD["ig"] + ".jpg"), os.path.join(out, "img", "logo.jpg"))
     os.makedirs(os.path.join(out, "links"), exist_ok=True)
     open(os.path.join(out, "links", "index.html"), "w", encoding="utf-8").write(links)
-    if nk in AG.NICHOS_AGENDA and (CD or {}).get("agenda", True):
+    if tem_agenda:
         AG.montar(out)
     return out, nome, nk, H
 
