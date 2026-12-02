@@ -36,7 +36,7 @@ COMO_CSS = (
 
 def _passos(nk, agendar):
     if nk in HORA_MARCADA:
-        titulo, lead = ("Marcar é", "rapidinho"), "Três passos e o seu horário está pedido."
+        titulo, lead = ("Marcar", "é rapidinho"), "Três passos e o seu horário está pedido."
         if agendar:
             return titulo, lead, [
                 ("Escolha o serviço", "Veja os serviços aqui em cima e escolha o que você quer."),
@@ -49,7 +49,7 @@ def _passos(nk, agendar):
             ("Confirme o horário", "A confirmação do horário é feita por lá mesmo."),
         ]
     if nk in ("burger", "acai"):
-        return ("Pedir é", "rapidinho"), "Do cardápio pro WhatsApp em três passos.", [
+        return ("Pedir", "é rapidinho"), "Do cardápio pro WhatsApp em três passos.", [
             ("Escolha no cardápio", "Veja o cardápio aqui em cima e escolha o seu."),
             ("Chame no WhatsApp", "Toque no botão e mande o seu pedido."),
             ("Combine tudo por lá", "Os detalhes do pedido você acerta direto no WhatsApp."),
@@ -141,6 +141,9 @@ def trocar(pasta):
             avisos.append("link do Maps não encontrado")
     # 4) faixa do topo
     s = s.replace(RIBBON_ANT, RIBBON_NOVO)
+    # 5) título antigo da seção 04: "é" também no itálico
+    for v in ("Marcar", "Pedir"):
+        s = s.replace(f'{v} é <em>rapidinho</em>', f'{v} <em>é rapidinho</em>')
     if s != orig:
         open(f, "w", encoding="utf-8", newline="").write(s)
     return s != orig, "; ".join(avisos)
