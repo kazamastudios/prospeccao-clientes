@@ -68,13 +68,22 @@ def _passos(nk, agendar):
     ]
 
 
-def secao_como(nk, wa_href, wa_svg, cta, agendar):
-    """HTML da seção 04. wa_href já escapado pra atributo; cta já escapado."""
+def secao_como(nk, wa_href, wa_svg, cta, agendar, app=None):
+    """HTML da seção 04. wa_href já escapado pra atributo; cta já escapado.
+    app = {"url", "nome"}: o negócio já usa um app de agendamento; os passos e o botão levam pra ele."""
     (ta, tb), lead, passos = _passos(nk, agendar)
+    if app and nk in HORA_MARCADA:
+        nm = html.escape(app.get("nome") or "app")
+        passos = [("Escolha o serviço", "Veja os serviços aqui em cima e escolha o que você quer."),
+                  (f"Agende pelo {nm}", "Dia e horário direto na agenda que a casa já usa."),
+                  ("Dúvidas no WhatsApp", "Qualquer coisa, é só chamar no WhatsApp.")]
     lis = "".join(f'<li class="passo rv"><span class="n">{i}</span><h3>{h}</h3><p>{p}</p></li>'
                   for i, (h, p) in enumerate(passos, 1))
     wa = f'<a class="btn {{c}}" href="{wa_href}" target="_blank" rel="noopener">{wa_svg}{{t}}</a>'
-    if nk in HORA_MARCADA and agendar:
+    if app and nk in HORA_MARCADA:
+        btns = (f'<a class="btn solid" href="{html.escape(app["url"], quote=True)}" target="_blank" rel="noopener">Agendar pelo {html.escape(app.get("nome") or "app")}</a>'
+                + wa.format(c="line", t="Falar no WhatsApp"))
+    elif nk in HORA_MARCADA and agendar:
         btns = '<a class="btn solid" href="agendar/">Agendar online</a>' + wa.format(c="line", t="Falar no WhatsApp")
     else:
         btns = wa.format(c="solid", t=cta)

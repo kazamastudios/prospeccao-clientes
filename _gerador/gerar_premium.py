@@ -297,6 +297,19 @@ NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
  "84568286": ("barber", "Barbearia R10", "Barbearia", "R10"),
  "86440569": ("barber", "Barbearia Studiodavelha", "Barbearia", "Studiodavelha"),
  "84749346": ("barber", "Barbearia Roger Costta", "Roger", "Costta"),
+ # interior do Sul (SC, RS, PR); os barbeiros usam app de agendamento ("app" no midia.json)
+ "99527003": ("barber", "Avante Barbearia", "Avante", "Barbearia"),
+ "99200521": ("barber", "Barbearia Amaral's Barber Club", "Amaral's", "Barber Club"),
+ "97905800": ("barber", "Baffi Barbiere", "Baffi", "Barbiere"),
+ "92524741": ("barber", "Barbearia Do Mafra", "Barbearia", "do Mafra"),
+ "80333455": ("barber", "Barbearia Eder Barber", "Eder", "Barber"),
+ "99420435": ("barber", "Barbearia Rob", "Barbearia", "Rob"),
+ "96617503": ("barber", "Salão Masculino Taylor Jung", "Taylor", "Jung"),
+ "99900777": ("barber", "Barbearia Studio G", "Studio", "G"),
+ "99840610": ("barber", "Barbearia Paulinho Ribeiro", "Paulinho", "Ribeiro"),
+ "99675992": ("barber", "Barbearia Studio7", "Barbearia", "Studio7"),
+ "91181984": ("barber", "Primus Barbershop", "Primus", "Barbershop"),
+ "96480251": ("estetica", "Simone Estética", "Simone", "Estética"),
  "85346515": ("estetica", "Brena Lemos Sobrancelhas e Micropigmentação", "Brena", "Lemos Sobrancelhas e Micropigmentação"),
  "88877413": ("estetica", "Dela Arte Studio", "Dela", "Arte Studio"),
  "99123645": ("burger", "Madruga's Burguer", "Madruga's", "Burguer"),
@@ -428,6 +441,7 @@ def endereco(addr):
     addr = addr.replace(", Brazil", "")
     cep = (re.search(r"\d{5}-\d{3}", addr) or [""])[0]
     m = re.search(r", ([^,]+?) - ([A-Z]{2})(?=,|$)", addr)
+    if not m: print(f"  aviso: cidade/UF não reconhecida no endereço, usando Fortaleza - CE: {addr}")
     cidade, uf = (m.group(1), m.group(2)) if m else ("Fortaleza", "CE")
     antes = addr[:m.start()] if m else addr.split(", Fortaleza")[0]
     toks = [t.strip() for t in antes.split(" - ")]
@@ -471,6 +485,8 @@ def gerar(p, pasta):
         t, x = spec.split(":")
         return {"ig": f"ig/{CD['ig']}_{x}.jpg", "g": f"g/{key}_{x}.jpg", "menu": f"menu/express_{x}.jpg", "stock": f"stock/{x}.jpg"}[t]
     rua, extra, bairro, cep, addr_full, cidade, uf = endereco(p["address"])
+    sem_bairro = bairro == cidade
+    local = cidade if sem_bairro else f"{bairro}, {cidade}"  # "Bairro, Cidade" ou só a cidade
     H = horas(p)
     dias_abertos = sum(1 for d in range(7) if H.get(d))
     nota = f"{p.get('rating', 0):.1f}".replace(".", ",")
@@ -553,9 +569,10 @@ def gerar(p, pasta):
         "telephone": p.get("phone_number", ""), "aggregateRating": {"@type": "AggregateRating", "ratingValue": f"{p.get('rating', 0):.1f}", "reviewCount": str(aval)}}, ensure_ascii=False)
     brand = svg(N["brand_icon"], 5).replace('stroke-width="5"', f'stroke="{T["AC"]}" stroke-width="6"')
     if CD and CD.get("logo"): brand = '<img src="img/logo.jpg" alt="" class="lg">'
-    tem_agenda = nk in AG.NICHOS_AGENDA and (CD or {}).get("agenda", True)
+    APP = M.get("app") or {}  # {"url": link do app (perfil do Google), "nome": "AppBarber"}; url vazia = a confirmar
+    tem_agenda = nk in AG.NICHOS_AGENDA and (CD or {}).get("agenda", True) and not APP
     mural = DP.mural(DP.carregar().get(key), E(maps))  # depoimentos.json; vazio = sem mural
-    secao_como = TS.secao_como(nk, E(wa), WA_SVG, E(N["cta"]), tem_agenda)
+    secao_como = TS.secao_como(nk, E(wa), WA_SVG, E(N["cta"]), tem_agenda, app=APP if APP.get("url") else None)
     h_a, h_b = N["hero"]; f_a, f_b = N["final"]; st_a, st_b = (CD or {}).get("svc_title") or N["svc_title"]
     # mapa (Google Maps embutido, sem chave de API). Várias lojas: "unidades" no cards.json,
     # lista de {"nome": ..., "endereco": ..., "q": "texto de busca no Maps"}
@@ -595,18 +612,22 @@ def gerar(p, pasta):
     else:
         uni_label, uni_t, uni_lead = "Onde estamos", ("Onde", "estamos"), "Toque em Como chegar e o Google Maps te leva até a gente."
         rua_full = rua + (", " + extra if extra else "")
-        lis = (f'<li><div class="uni solo on"><b>{E(rua_full)}</b><small>{E(bairro)} · {E(cidade)} – {uf}{' · ' + cep if cep else ''}<br>WhatsApp {E(tel_fmt)}</small>'
+        lis = (f'<li><div class="uni solo on"><b>{E(rua_full)}</b><small>{'' if sem_bairro else E(bairro) + ' · '}{E(cidade)} – {uf}{' · ' + cep if cep else ''}<br>WhatsApp {E(tel_fmt)}</small>'
                f'<span class="acts"><a href="{E(maps)}" target="_blank" rel="noopener">Como chegar &#8599;</a><a href="tel:+{dig}">Ligar</a></span></div></li>')
         q0, uni_js = nome + ", " + addr_full, ""
     secao_horario = HZ.secao(H, tel_fmt, E(wa), WA_SVG, E(N["cta"]), f"tel:+{dig}")
-    desc = f"{nome}: {N['label'].lower()} em {bairro}, {cidade}. Nota {nota} com {aval_s} avaliações no Google. {N['cta']} pelo WhatsApp."
+    if APP.get("url"):  # botão "Agendar pelo <app>" ao lado do WhatsApp na seção de horário
+        secao_horario = re.sub(r'(<div class="cta-row">\s*<a class="btn solid"[^>]*>.*?</a>)',
+            lambda m: m.group(1) + f'\n        <a class="btn line" href="{E(APP["url"])}" target="_blank" rel="noopener">Agendar pelo {E(APP.get("nome") or "app")}</a>',
+            secao_horario, count=1, flags=re.S)
+    desc = f"{nome}: {N['label'].lower()} em {local}. Nota {nota} com {aval_s} avaliações no Google. {N['cta']} pelo WhatsApp."
 
     index = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{E(nome)} · {E(N['label'])} em {E(bairro)}, {E(cidade)}</title>
+<title>{E(nome)} · {E(N['label'])} em {E(local)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="{T['BG']}">
 <meta property="og:title" content="{E(nome)} · {E(cidade)}">
@@ -629,7 +650,7 @@ def gerar(p, pasta):
 
 <header class="hero">
   <div class="fx" aria-hidden="true"></div>{hero_photo}
-  <div class="eyebrow"><i></i>{E(N['label'])}<span>·</span>{E(bairro)}<span class="ec">·</span><span class="ec">{E(cidade)}</span></div>
+  <div class="eyebrow"><i></i>{E(N['label'])}<span>·</span>{E(cidade) if sem_bairro else E(bairro) + '<span class="ec">·</span><span class="ec">' + E(cidade) + '</span>'}</div>
   <h1 class="mega" aria-label="{E(nome)}">{mega}</h1>
   <div class="hero-foot">
     <div>
@@ -754,12 +775,14 @@ def gerar(p, pasta):
      "tel": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
      "web": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
     }
+    if APP.get("url"): I["cal"] = AG.CAL
     cfg = {"wa": dig, "waMsg": N["msg"].replace("pelo site", "pelo link da bio"), "instagram": ig_user, "maps": maps, "tel": "+" + dig, "site": "../"}
     links_list = [
       {"cls": "main", "ic": "wa", "t": N["links_cta"], "s": N["links_main_sub"], "h": "WA"},
+    ] + ([{"ic": "cal", "t": "Agendar online", "s": f"Pelo {APP.get('nome') or 'app'}", "h": APP["url"]}] if APP.get("url") else []) + [
       {"ic": "list", "t": N["links_svc"][0], "s": N["links_svc"][1], "h": "../#servicos"},
       {"ic": "ig", "t": "Instagram", "s": "IG", "h": "IG"},
-      {"ic": "pin", "t": "Como chegar", "s": f"{rua} · {bairro}", "h": "MAPS"},
+      {"ic": "pin", "t": "Como chegar", "s": rua if sem_bairro else f"{rua} · {bairro}", "h": "MAPS"},
       {"ic": "star", "t": "Avaliar no Google", "s": "Sua opinião ajuda muito a gente", "h": "MAPS"},
       {"ic": "tel", "t": "Ligar", "s": tel_fmt, "h": "TEL"},
       {"ic": "web", "t": "Site completo", "s": f"Conheça a {(ca + ' ' + cb).strip()}", "h": "../"},
@@ -785,7 +808,7 @@ def gerar(p, pasta):
 <main>
   <div class="avatar"><div style="position:relative;overflow:hidden">{avatar}<span style="position:absolute;inset:0">{avatar_img}</span></div></div>
   <h1>{E(ca)}{(" <em>" + E(cb) + "</em>") if cb else ""}</h1>
-  <p class="sub">{E(N['label'])} · {E(bairro)}, {E(cidade)}</p>
+  <p class="sub">{E(N['label'])} · {E(local)}</p>
   <div class="meta">
     <span class="chip" id="status"><i></i><span>…</span></span>
     <span class="chip"><span class="stars">★</span> {nota} · {aval_s} avaliações</span>
