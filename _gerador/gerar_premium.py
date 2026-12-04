@@ -290,6 +290,13 @@ NEG = {  # dígitos finais: (nicho, nome completo, curto A, curto B)
  "86574552": ("celular", "Isaac Celulares", "Isaac", "Celulares"),
  "85962345": ("celular", "Caio Cell", "Caio", "Cell"),
  "86277710": ("nail", "Natiele Freitas Concept", "Natiele", "Freitas"),
+ # piloto Sul (Curitiba, Florianópolis, Porto Alegre)
+ "96901160": ("barber", "Barbearia Dos Santos", "Barbearia", "Dos Santos"),
+ "96017218": ("barber", "Santos Barbershop", "Santos", "Barbershop"),
+ "91276674": ("barber", "Campeche Barbershop", "Campeche", "Barbershop"),
+ "84568286": ("barber", "Barbearia R10", "Barbearia", "R10"),
+ "86440569": ("barber", "Barbearia Studiodavelha", "Barbearia", "Studiodavelha"),
+ "84749346": ("barber", "Barbearia Roger Costta", "Roger", "Costta"),
  "85346515": ("estetica", "Brena Lemos Sobrancelhas e Micropigmentação", "Brena", "Lemos Sobrancelhas e Micropigmentação"),
  "88877413": ("estetica", "Dela Arte Studio", "Dela", "Arte Studio"),
  "99123645": ("burger", "Madruga's Burguer", "Madruga's", "Burguer"),
@@ -540,7 +547,7 @@ def gerar(p, pasta):
     rows = "".join(
         f'<li data-d="{d}"><span>{DIAS_PT[d]}</span><span>{E(linha_horario(H.get(d, [])))}</span></li>'
         for d in [1, 2, 3, 4, 5, 6, 0]) if H else "<li><span>Horário</span><span>Consulte pelo WhatsApp</span></li>"
-    svc_js = json.dumps(N["services"], ensure_ascii=False)
+    svc_js = json.dumps(M.get("services") or N["services"], ensure_ascii=False)  # "services" no midia.json: lista só com o que foi confirmado
     schema = json.dumps({"@context": "https://schema.org", "@type": N["schema"], "name": nome,
         "address": {"@type": "PostalAddress", "streetAddress": rua, "addressLocality": cidade, "addressRegion": uf, "postalCode": cep, "addressCountry": "BR"},
         "telephone": p.get("phone_number", ""), "aggregateRating": {"@type": "AggregateRating", "ratingValue": f"{p.get('rating', 0):.1f}", "reviewCount": str(aval)}}, ensure_ascii=False)
@@ -834,6 +841,12 @@ def gerar(p, pasta):
     open(os.path.join(out, "links", "index.html"), "w", encoding="utf-8").write(links)
     if tem_agenda:
         AG.montar(out)
+    if uf != "CE":  # fora do Ceará: relógio do status e do agendamento no fuso de Brasília
+        for rel in ("index.html", os.path.join("links", "index.html"), os.path.join("agendar", "index.html")):
+            f = os.path.join(out, rel)
+            if os.path.exists(f):
+                t = open(f, encoding="utf-8").read()
+                open(f, "w", encoding="utf-8").write(t.replace("America/Fortaleza", "America/Sao_Paulo"))
     return out, nome, nk, H
 
 if __name__ == "__main__":
